@@ -1,0 +1,3173 @@
+<style type="text/css">
+/* =============================================================
+   ハローワーク松山 簡易求人検索  ―  Design System v3
+   コンセプト：現行の親しみやすい緑を継承しつつ、程よく整える
+   - 主色は緑の鮮やかさを保ち、白文字との明暗差を確保
+   - 特集・マイページのオレンジは主色の緑と同じ空気感で統一
+   - タイトルまわりは公式ロゴの紺・赤をアクセントに親しみを演出
+   - 18〜75歳を想定：文字16px基準・タップ領域48px以上
+   ============================================================= */
+
+#hw-search-tool-root {
+  /* ---- カラートークン ---- */
+  --c-green:       #17834B;   /* 主色：白文字が読みやすい、少し濃い緑 */
+  --c-green-dark:  #16713F;
+  --c-green-tint:  #E0F2E7;   /* 主色の淡色面 */
+  --c-green-line:  #A6D2B8;
+  --c-green-deep:  #104D2E;   /* 地図の文字 */
+  --c-green-map:   #DDEDE3;   /* 地図：松山市内 */
+  --c-green-map-hover: #D3E6D9;
+  --c-green-map-all: #EEF5F0;
+  --c-focus:       #7FB59C;   /* キーボード操作時の枠 */
+  --c-indigo:      #2E6394;   /* 職種：藍 */
+  --c-indigo-tint: #EDF2F7;
+  --c-brick:       #D0602A;   /* 特集・マイページ：緑に合わせた温かみのあるオレンジ */
+  --c-brick-dark:  #B04E1E;
+  --c-brick-tint:  #FBF0E8;
+  --c-brick-line:  #EBD3C1;
+  --c-red:         #C0433A;   /* 注意 */
+  --c-red-tint:    #FCF1F0;
+  --c-navy:        #093683;   /* 公式ロゴの紺：タイトル・アクセント */
+  --c-logo-red:    #CC0521;   /* 公式ロゴの赤：ワンポイント */
+  --c-ink:         #26312B;   /* 本文 */
+  --c-ink-soft:    #4E5A53;   /* 補足：小さい文字でも読みやすい濃さ */
+  --c-paper:       #FFFFFF;
+  --c-line:        #E1E3DD;
+  --radius: 6px;
+  --shadow-1: none;
+  --shadow-2: none;
+
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--c-ink);
+  margin: 0;
+  /* ALAYAの本文に重ねる外枠は設けず、案内欄の枠だけを残す。 */
+  background: transparent;
+  text-align: left;
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+  -webkit-text-size-adjust: 100%;
+}
+
+#hw-search-tool-root * { box-sizing: border-box; }
+#hw-search-tool-root button,
+#hw-search-tool-root input,
+#hw-search-tool-root select,
+#hw-search-tool-root textarea { font-family: inherit; }
+
+#hw-search-tool-root #wrapper {
+  width: 100%;
+  max-width: 1000px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 28px 24px 96px;
+  background: transparent;
+  border: 0; box-shadow: none; border-radius: 0;
+  position: relative;
+}
+
+/* ---- 共通：インラインSVGアイコン ---- */
+#hw-search-tool-root .icn {
+  width: 1.15em; height: 1.15em;
+  vertical-align: -0.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
+}
+
+/* ---- フォーカス・モーション配慮 ---- */
+#hw-search-tool-root a:focus-visible,
+#hw-search-tool-root button:focus-visible,
+#hw-search-tool-root label:focus-visible,
+#hw-search-tool-root input:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #hw-search-tool-root * { transition: none !important; animation: none !important; }
+}
+
+/* ---- タイトル（松山ロゴ） ---- */
+#hw-search-tool-root .tool-title {
+  display: flex; align-items: center; gap: 14px;
+  margin: 0 0 16px; color: #000; font-weight: bold; line-height: 1.4;
+}
+#hw-search-tool-root .tool-title-logo { display: block; flex: 0 0 auto; width: 96px; height: 96px; }
+#hw-search-tool-root .tool-title-office { display: block; font-size: 21px; line-height: 1.35; }
+#hw-search-tool-root .tool-title-name { display: block; font-size: 48px; line-height: 1.25; white-space: nowrap; }
+/* ---- 漏れ・0件の案内 ---- */
+#hw-search-tool-root .area-split-note {
+  margin: 0 0 15px; padding: 12px 14px; border-radius: 4px;
+  border: 1px solid var(--c-green-line); background: var(--c-green-tint);
+  color: var(--c-ink); font-size: 14.5px; line-height: 1.8;
+}
+#hw-search-tool-root .area-split-note[hidden] { display: none; }
+#hw-search-tool-root .area-split-note strong { color: var(--c-green-dark); }
+#hw-search-tool-root .split-search { margin: 0 0 12px; text-align: left; }
+#hw-search-tool-root .split-search .btn-ok { padding: 12px 10px; line-height: 1.5; }
+#hw-search-tool-root .split-search .btn-ok:disabled { cursor: wait; opacity: .68; }
+#hw-search-tool-root .split-search .btn-ok.opened { background: #fff; color: var(--c-green-dark); border: 2px solid var(--c-green); }
+#hw-search-tool-root .split-search-word { margin: 4px 2px 0; font-size: 13px; line-height: 1.6; color: var(--c-ink-soft); word-break: break-all; }
+#hw-search-tool-root .no-result-note {
+  margin: 16px 0 0;
+  font-size: 14.5px; line-height: 1.8;
+}
+
+/* =============================================
+   案内文エリア
+   ============================================= */
+#hw-search-tool-root .intro-text {
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+#hw-search-tool-root .intro-lead {
+  font-weight: bold; margin-bottom: 16px; font-size: 15.5px;
+}
+
+#hw-search-tool-root .hwis-guide-box {
+  text-align: center;
+}
+#hw-search-tool-root .hwis-guide-box p {
+  font-size: 15px; color: var(--c-ink); margin: 0 0 14px; text-align: left;
+}
+#hw-search-tool-root .hwis-guide-box .note-red {
+  color: var(--c-red); font-size: 14px; font-weight: normal;
+}
+#hw-search-tool-root .hwis-link-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: #fff;
+  color: var(--c-green-dark);
+  border: 2px solid var(--c-green);
+  padding: 13px 26px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15.5px;
+  box-shadow: var(--shadow-1);
+  transition: background .15s;
+}
+#hw-search-tool-root .hwis-link-btn:hover { background: var(--c-green-tint); }
+#hw-search-tool-root .mypage-quick-links {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 4px 10px; margin-top: 14px;
+  font-size: 14px; line-height: 1.7;
+}
+#hw-search-tool-root .mypage-quick-links a {
+  color: var(--c-green-dark); font-weight: bold;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+#hw-search-tool-root .mypage-quick-links .link-separator { color: #879087; }
+
+/* ---- 利用方法・注意事項 ---- */
+#hw-search-tool-root .display-toolbar {
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px;
+  margin-bottom: 16px;
+}
+#hw-search-tool-root .floating-help-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  appearance: none; -webkit-appearance: none;
+  background: #fff;
+  color: var(--c-green-dark) !important;
+  border: 1.5px solid var(--c-green);
+  font-weight: bold; font-size: 14px;
+  min-height: 44px; padding: 9px 16px; border-radius: 6px;
+  font-family: inherit; text-decoration: none;
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+}
+#hw-search-tool-root .sr-only {
+  position: absolute !important;
+  width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important;
+  overflow: hidden !important; clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important; border: 0 !important;
+}
+
+/* =============================================
+   モーダル
+   ============================================= */
+#hw-search-tool-root .modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background-color: rgba(30, 40, 34, .55);
+  z-index: 10000;
+  align-items: center; justify-content: center;
+}
+#hw-search-tool-root .modal-content-help {
+  background-color: #fff; width: 90%; max-width: 520px;
+  border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,.25);
+  position: relative; animation: popIn .18s ease-out;
+}
+#hw-search-tool-root #help-modal .modal-content-help {
+  max-height: 90vh; max-height: 90dvh;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+#hw-search-tool-root #help-modal .modal-header { flex-shrink: 0; }
+#hw-search-tool-root #help-modal .modal-body {
+  min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+}
+#hw-search-tool-root .modal-content-msg {
+  background-color: #fff; width: 85%; max-width: 360px;
+  padding: 26px 24px; border-radius: 6px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.25);
+  text-align: center; animation: popIn .18s ease-out;
+  max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto;
+}
+@keyframes popIn { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+#hw-search-tool-root .modal-header {
+  font-size: 17px; font-weight: bold; color: var(--c-ink);
+  border-bottom: 1px solid var(--c-line);
+  padding: 16px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: #FAFAF7; border-radius: 6px 6px 0 0;
+}
+#hw-search-tool-root .modal-close-btn {
+  background: #EFEFEA; border: none; padding: 8px 16px; cursor: pointer;
+  border-radius: 6px; font-size: 14.5px; color: var(--c-ink); font-weight: bold;
+}
+#hw-search-tool-root .help-section-title {
+  color: var(--c-green-dark);
+  border-left: 4px solid var(--c-green);
+  padding-left: 10px; margin: 22px 0 10px;
+  font-size: 16px; font-weight: bold;
+}
+#hw-search-tool-root .help-list { padding-left: 20px; margin-top: 5px; font-size: 14.5px; line-height: 1.7; }
+#hw-search-tool-root .help-list li { margin-bottom: 8px; }
+#hw-search-tool-root .help-notes { padding: 5px 4px; }
+#hw-search-tool-root .help-note-item {
+  font-size: 14px; color: var(--c-ink); line-height: 1.7;
+  margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px dashed var(--c-line);
+}
+#hw-search-tool-root .help-note-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+#hw-search-tool-root .help-history-details { margin-top: 22px; }
+#hw-search-tool-root .help-history-details > summary {
+  display: flex; align-items: center; gap: 7px;
+  padding-right: 46px; color: var(--c-green-dark);
+  background: var(--c-green-tint);
+}
+#hw-search-tool-root .help-history-list {
+  list-style: none; padding: 0 16px; margin: 0;
+  font-size: 14px; line-height: 1.8;
+}
+#hw-search-tool-root .help-history-list li { padding: 14px 0; }
+#hw-search-tool-root .help-history-list li + li { border-top: 1px solid var(--c-line); }
+#hw-search-tool-root .help-history-date {
+  display: block; color: var(--c-green-dark); font-weight: bold; margin-bottom: 4px;
+}
+
+#hw-search-tool-root .msg-title { font-size: 1.15em; font-weight: bold; margin-bottom: 12px; }
+#hw-search-tool-root .msg-body { font-size: 15px; color: var(--c-ink); line-height: 1.7; margin-bottom: 22px; }
+#hw-search-tool-root .msg-buttons { display: flex; justify-content: center; gap: 10px; width: 100%; }
+#hw-search-tool-root .btn-ok, #hw-search-tool-root .btn-cancel {
+  flex: 1; padding: 13px 0; border-radius: 6px;
+  font-size: 15.5px; font-weight: bold; cursor: pointer; text-align: center; width: 100%;
+}
+#hw-search-tool-root .btn-ok { background: var(--c-green); color: #fff; border: none; box-shadow: var(--shadow-1); }
+#hw-search-tool-root .btn-cancel { background: #EFEFEA; color: var(--c-ink); border: none; }
+
+/* =============================================
+   セクション見出し（1〜7のステップ番号つき）
+   ============================================= */
+#hw-search-tool-root .section {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 2.6em; margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--c-green);
+  color: var(--c-ink);
+  font-size: 1.12em; font-weight: bold;
+  letter-spacing: .03em;
+}
+#hw-search-tool-root .step-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; flex: 0 0 30px;
+  background: var(--c-green); color: #fff;
+  border-radius: 50%;
+  font-size: 15px; font-weight: bold;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+#hw-search-tool-root .area-furigana-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  max-width: 100%; min-height: 44px; margin: 0 0 12px;
+  padding: 8px 12px; border: 1px solid var(--c-green-line);
+  border-radius: 4px; background: #fff; color: var(--c-green-dark);
+  font: inherit; font-size: 14px; font-weight: bold;
+  line-height: 1.45; text-align: left; cursor: pointer;
+}
+#hw-search-tool-root .area-furigana-toggle[aria-pressed="true"] {
+  background: var(--c-green-tint); border-color: var(--c-green);
+}
+#hw-search-tool-root .area-furigana-toggle > span {
+  display: inline-grid; place-items: center; flex: 0 0 18px;
+  width: 18px; height: 18px; border: 1px solid var(--c-green-dark); border-radius: 4px;
+}
+#hw-search-tool-root .area-furigana-toggle[aria-pressed="true"] > span {
+  background: var(--c-green-dark); color: #fff;
+}
+#hw-search-tool-root .area-furigana-toggle[aria-pressed="true"] > span::before { content: "✓"; }
+#hw-search-tool-root .area-furigana-toggle:focus-visible {
+  outline: 2px solid var(--c-green-dark); outline-offset: 3px;
+}
+#hw-search-tool-root .area-ruby { ruby-align: center; }
+#hw-search-tool-root .area-ruby > rt { font-size: max(10.5px, .55em); font-weight: normal; letter-spacing: 0; }
+#hw-search-tool-root .area-ruby-label { display: block; max-width: 100%; }
+#hw-search-tool-root .area-furigana-on .area-btn { line-height: 2; }
+#hw-search-tool-root.area-furigana-on .town-content { padding-top: .75em; }
+#hw-search-tool-root .sub-section {
+  font-size: 15px; color: var(--c-ink-soft); font-weight: bold; margin-bottom: 8px;
+}
+
+/* =============================================
+   ボタングリッド（レスポンシブの二重安全装置は継承）
+   ============================================= */
+#hw-search-tool-root .grid-container { display: flex; flex-wrap: wrap; gap: 10px; }
+
+#hw-search-tool-root .grid-item-2,
+#hw-search-tool-root .grid-item-pc-2,
+#hw-search-tool-root .grid-item-pc-3 {
+  flex: 1 1 calc(50% - 10px);
+  min-width: 140px;
+}
+#hw-search-tool-root .grid-item-full { flex: 1 1 100%; }
+
+@media screen and (min-width: 600px) {
+  #hw-search-tool-root .grid-item-2         { flex: 1 1 calc(25% - 10px); }
+  #hw-search-tool-root .grid-item-pc-2      { flex: 1 1 calc(50% - 10px); }
+  #hw-search-tool-root .grid-item-pc-3      { flex: 1 1 calc(33.333% - 10px); }
+}
+
+/* 「指定しない」と自由入力の間に、2つの定型検索を並べる。 */
+#hw-search-tool-root .keyword-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#hw-search-tool-root .keyword-grid > div { min-width: 0; }
+#hw-search-tool-root .keyword-grid .grid-item-full { grid-column: 1 / -1; }
+#hw-search-tool-root .keyword-grid .chkLabel {
+  height: 100%; min-height: 72px;
+  flex-direction: column; gap: 3px; line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#hw-search-tool-root .keyword-grid .grid-item-full > .chkLabel { min-height: 58px; }
+#hw-search-tool-root .keyword-title { max-width: 100%; }
+#hw-search-tool-root .keyword-age {
+  display: block; font-size: 14px; line-height: 1.35;
+  white-space: nowrap; color: inherit;
+}
+
+/* ---- ボタン共通 ---- */
+#hw-search-tool-root .btn-base {
+  display: flex; align-items: center; justify-content: center;
+  appearance: none; -webkit-appearance: none; font-family: inherit;
+  padding: 6px 10px; text-align: center; cursor: pointer;
+  font-size: 15px; font-weight: bold; line-height: 1.35;
+  border-radius: 6px; text-decoration: none;
+  min-height: 58px; width: 100%;
+  border: 2.5px solid transparent;
+  background: #fff;
+  box-shadow: var(--shadow-1);
+  transition: background .12s, color .12s, border-color .12s;
+  touch-action: manipulation;
+}
+
+/* 地区（緑） */
+#hw-search-tool-root .area-btn { color: var(--c-green-dark); border-color: var(--c-green); }
+#hw-search-tool-root .area-btn:hover { background: var(--c-green-tint); }
+#hw-search-tool-root .area-btn.active {
+  background: var(--c-green) !important; color: #fff !important;
+  border-color: var(--c-green) !important;
+}
+
+/* チェック系（緑） */
+#hw-search-tool-root .chkLabel { color: var(--c-green-dark); border-color: var(--c-green); }
+#hw-search-tool-root .chkLabel:hover { background: var(--c-green-tint); }
+#hw-search-tool-root input:checked + .chkLabel {
+  background: var(--c-green) !important;
+  border: 2.5px solid var(--c-green) !important;
+  color: #fff !important;
+}
+
+/* 「指定しない」系（中立） */
+#hw-search-tool-root .job-btn-all { color: var(--c-ink-soft); border-color: #B9BCB4; }
+#hw-search-tool-root .job-btn-all.active {
+  background: #EDEEE9 !important; border-color: #8A9088 !important; color: var(--c-ink) !important;
+}
+
+/* 職種（藍） */
+#hw-search-tool-root .job-options-grid > .grid-item-2 { display: flex; align-items: stretch; }
+#hw-search-tool-root .job-options-grid .btn-base { min-width: 0; min-height: 58px; }
+#hw-search-tool-root .job-button-label {
+  display: block; min-width: 0; max-width: 100%;
+  text-align: center; white-space: normal; overflow-wrap: anywhere;
+}
+#hw-search-tool-root .job-btn { color: var(--c-indigo); border-color: var(--c-indigo); }
+#hw-search-tool-root .job-btn:hover { background: var(--c-indigo-tint); }
+#hw-search-tool-root .job-btn.active {
+  background: var(--c-indigo) !important; color: #fff !important;
+  border-color: var(--c-indigo) !important;
+}
+
+/* 無効・ロック状態 */
+#hw-search-tool-root .btn-base.disabled {
+  background-color: #ECEDEA !important; color: #A2A69F !important;
+  border-color: #DADCD6 !important; pointer-events: none; box-shadow: none;
+}
+#hw-search-tool-root .chkLabel.locked {
+  background-color: #F2F3F0 !important; color: #ABAFA8 !important;
+  border-color: #E0E2DC !important; pointer-events: none; box-shadow: none;
+}
+
+/* ---- 注意ボックス類 ---- */
+#hw-search-tool-root .notice-box {
+  background-color: var(--c-red-tint) !important;
+  border: 1px solid #E4C6C2;
+  padding: 14px 16px; border-radius: 4px;
+  margin-bottom: 16px; font-size: 15px; line-height: 1.8;
+}
+#hw-search-tool-root .notice-box strong { color: var(--c-red); }
+#hw-search-tool-root .notice-title {
+  display: flex; align-items: center; gap: 6px;
+  font-weight: bold; color: var(--c-red); margin-bottom: 5px;
+}
+#hw-search-tool-root .cross-exclusion-msg {
+  display: none; color: var(--c-red); font-size: 15px; font-weight: bold;
+  margin-top: 10px; background-color: var(--c-red-tint) !important;
+  padding: 12px; border-radius: 4px; border: 1px dashed #D8A9A4; text-align: center;
+}
+
+#hw-search-tool-root input[type="checkbox"],
+#hw-search-tool-root input[type="radio"] {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+#hw-search-tool-root input[type="checkbox"]:focus-visible + .chkLabel,
+#hw-search-tool-root input[type="radio"]:focus-visible + .chkLabel {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+/* ---- アコーディオン ---- */
+#hw-search-tool-root details {
+  margin-bottom: 15px; border: 1px solid var(--c-line);
+  border-radius: 6px; overflow: hidden; background: #fff; width: 100%; display: block;
+}
+#hw-search-tool-root summary {
+  cursor: pointer; padding: 16px; font-weight: bold;
+  background-color: #FAFAF7; list-style: none; position: relative;
+  min-height: 52px; font-size: 16px; display: block; touch-action: manipulation;
+}
+#hw-search-tool-root summary:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+#hw-search-tool-root summary::-webkit-details-marker { display: none; }
+#hw-search-tool-root summary::after {
+  content: ""; position: absolute; right: 22px; top: 50%;
+  width: 9px; height: 9px;
+  border-right: 2px solid var(--c-ink-soft);
+  border-bottom: 2px solid var(--c-ink-soft);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform .25s;
+}
+#hw-search-tool-root details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+#hw-search-tool-root .details-content { padding: 12px; background: #FBFBF8; border-top: 1px solid var(--c-line); }
+
+#hw-search-tool-root input[type="text"] {
+  width: 100%; padding: 14px; margin-top: 5px;
+  border: 1.5px solid #CFD2CB; border-radius: 6px;
+  font-size: 16px; background: #fff; color: var(--c-ink);
+}
+#hw-search-tool-root input[type="text"]:focus { border-color: var(--c-green); }
+
+/* ---- 検索ボタン ---- */
+#hw-search-tool-root .searchbutton {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  appearance: none; -webkit-appearance: none; border: none; font-family: inherit; cursor: pointer;
+  width: 100%; padding: 20px;
+  background: var(--c-green); color: #fff !important;
+  text-align: center; font-size: 21px; font-weight: bold;
+  border-radius: 6px; margin-top: 15px; text-decoration: none;
+  touch-action: manipulation;
+  transition: background .15s;
+}
+#hw-search-tool-root .searchbutton:hover { background: var(--c-green-dark); }
+#hw-search-tool-root .searchbutton:disabled,
+#hw-search-tool-root .number-btn-go:disabled {
+  cursor: wait; opacity: .68; box-shadow: none;
+}
+#hw-search-tool-root .searchbutton:disabled:hover,
+#hw-search-tool-root .number-btn-go:disabled:hover { background: var(--c-green); }
+
+/* =============================================
+   現在の検索条件・保存
+   ============================================= */
+#hw-search-tool-root .condition-summary {
+  border-top: 1px solid var(--c-line); padding-top: 18px;
+  margin-top: 36px; font-size: 15px; line-height: 1.8;
+}
+#hw-search-tool-root .condition-summary-title {
+  display: flex; align-items: center; gap: 6px;
+  color: var(--c-green-dark); margin-bottom: 5px;
+  font-size: 16px; font-weight: bold; padding-bottom: 5px;
+}
+#hw-search-tool-root .save-btn-container { display: flex; justify-content: space-between; gap: 10px; margin-top: 15px; }
+#hw-search-tool-root .save-btn {
+  flex: 1; padding: 13px; background: #fff; color: var(--c-ink-soft);
+  border: 1.5px solid #C9CCC5; border-radius: 6px; cursor: pointer;
+  min-height: 48px; font-size: 15px; font-weight: bold; text-align: center;
+  touch-action: manipulation;
+}
+#hw-search-tool-root .save-btn:active { background: #EFEFEA; }
+#hw-search-tool-root #btn-save-cond {
+  border: 2px solid var(--c-green); color: var(--c-green-dark); background: var(--c-green-tint);
+}
+#hw-search-tool-root .condition-save-note,
+#hw-search-tool-root .condition-mypage-note {
+  margin: 12px 0 0; color: var(--c-ink-soft); font-size: 14px; line-height: 1.7;
+}
+#hw-search-tool-root .condition-mypage-note a {
+  color: var(--c-green-dark); text-decoration: underline; text-underline-offset: .15em;
+}
+
+#hw-search-tool-root .cond-table {
+  width: 100%; border-collapse: collapse; text-align: left;
+  background: #fff; border-radius: 4px; overflow: hidden;
+  border: 1px solid var(--c-line); margin-bottom: 12px;
+}
+#hw-search-tool-root .cond-table th {
+  width: 32%; background: var(--c-green-tint); color: var(--c-green-dark);
+  font-weight: bold; padding: 10px 9px;
+  border-bottom: 1px solid var(--c-line); font-size: 14px; line-height: 1.7; vertical-align: top;
+}
+#hw-search-tool-root .cond-table td {
+  width: 68%; padding: 10px 9px; border-bottom: 1px solid var(--c-line);
+  color: var(--c-ink); font-size: 14px; line-height: 1.7; vertical-align: top;
+}
+#hw-search-tool-root .cond-table tr:last-child th,
+#hw-search-tool-root .cond-table tr:last-child td { border-bottom: none; }
+
+#hw-search-tool-root .floating-condition { display: none; }
+
+/* =============================================
+   地図・町名パネル
+   ============================================= */
+#hw-search-tool-root .area-map-details {
+  margin: 12px 0; border: 1px solid var(--c-line); border-radius: var(--radius); overflow: hidden;
+}
+#hw-search-tool-root .area-map-details > summary,
+#hw-search-tool-root .job-filter-summary { padding-right: 48px; }
+#hw-search-tool-root .job-filter-selection:not(:empty) {
+  display: block; margin-top: 3px;
+  color: var(--c-indigo); font-size: .9em; font-weight: normal;
+  overflow-wrap: anywhere;
+}
+#hw-search-tool-root .svg-map-wrapper {
+  min-width: 0;
+  padding: 12px; text-align: center;
+}
+#hw-search-tool-root .area-map-svg {
+  display: block;
+  width: 100%; max-width: 403.2px;
+  height: auto; aspect-ratio: 360 / 250;
+  margin: 0 auto;
+}
+#hw-search-tool-root .svg-map-note {
+  font-size: 14.5px; font-weight: bold; line-height: 1.75;
+  color: var(--c-ink); margin: 0 0 10px;
+}
+#hw-search-tool-root .svg-map-note .map-legend {
+  display: block; font-size: 14px; font-weight: normal;
+  color: var(--c-ink-soft);
+}
+
+#hw-search-tool-root .map-region {
+  fill: var(--c-green-map); stroke: #FBFBF8; stroke-width: 3;
+  stroke-linejoin: round;
+  transition: fill .15s; cursor: pointer;
+}
+#hw-search-tool-root .map-region:focus { outline: none; }
+#hw-search-tool-root .map-region:focus-visible {
+  outline: none; stroke: var(--c-green-dark); stroke-width: 3;
+  filter: drop-shadow(0 0 2px rgba(22,113,63,.28));
+}
+#hw-search-tool-root .map-region:hover { fill: var(--c-green-map-hover); }
+#hw-search-tool-root .map-region.active { fill: var(--c-green); }
+/* 周辺地域：淡い青灰色と同系色の文字、市・町の正式名で区別 */
+#hw-search-tool-root .map-region-neighbor { fill: #DEE6EF; }
+#hw-search-tool-root .map-region-neighbor:not(.active):hover { fill: #D2DEEA; }
+/* 松山市全域のタップ領域：他エリアと差をつけ「まとめて選べる」感を出す */
+#hw-search-tool-root .map-region-all {
+  fill: var(--c-green-map-all); stroke: var(--c-green); stroke-width: 2;
+}
+#hw-search-tool-root .map-region-all:hover { fill: var(--c-green-tint); }
+#hw-search-tool-root .map-region-all.active { fill: var(--c-green); }
+#hw-search-tool-root .map-text-all { font-size: 12px; fill: var(--c-green-deep); }
+#hw-search-tool-root .map-text-all.active { fill: #ffffff; }
+#hw-search-tool-root .map-text {
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: bold; fill: var(--c-green-deep);
+  pointer-events: none; text-anchor: middle; dominant-baseline: central;
+}
+#hw-search-tool-root .map-text-neighbor:not(.active) { fill: #324252; }
+#hw-search-tool-root .map-text.active { fill: #ffffff; }
+
+#hw-search-tool-root .town-display-panel {
+  margin: 0 0 15px;
+  background: #fff;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  padding: 15px;
+  box-shadow: var(--shadow-1);
+  max-height: 350px; overflow-y: auto;
+}
+#hw-search-tool-root .town-title {
+  display: flex; align-items: center; gap: 6px;
+  font-weight: bold; color: var(--c-green-dark);
+  margin-bottom: 10px; font-size: 15px;
+  border-bottom: 1px dashed var(--c-green-line);
+  padding-bottom: 7px;
+  position: sticky; top: -15px; background: #fff; z-index: 10;
+}
+#hw-search-tool-root .town-content { font-size: 15px; color: var(--c-ink); line-height: 1.8; }
+
+#hw-search-tool-root #selectedAreaDisplay {
+  color: var(--c-green-dark); font-weight: bold;
+  margin: 12px 0 15px; border-bottom: 1px solid var(--c-line); padding-bottom: 6px;
+}
+
+/* =============================================
+   番号検索・下部情報コンテナ
+   ============================================= */
+#hw-search-tool-root .bottom-info-container {
+  margin-top: 40px; background: #fff;
+  border: 1px solid var(--c-line); border-radius: 6px;
+  box-shadow: var(--shadow-1); overflow: hidden;
+}
+
+#hw-search-tool-root .number-search-section {
+  background-color: #FBFBF8;
+  border-top: 0;
+  padding: 22px 20px;
+}
+#hw-search-tool-root .number-search-details > summary {
+  display: flex; align-items: center; gap: 8px;
+  background: #FBFBF8; color: var(--c-ink);
+  font-size: 16.5px;
+}
+#hw-search-tool-root .number-search-title {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 10px; color: var(--c-ink); font-size: 16.5px; font-weight: bold;
+}
+#hw-search-tool-root .number-search-lead { font-size: 14.5px; color: var(--c-ink-soft); margin: 0 0 15px; line-height: 1.8; }
+#hw-search-tool-root .number-search-lead strong { color: var(--c-red); }
+
+#hw-search-tool-root .map-howto-box {
+  margin-bottom: 20px;
+}
+#hw-search-tool-root .map-howto-title {
+  display: flex; align-items: center; gap: 6px;
+  font-weight: bold; color: var(--c-green-dark); font-size: 15px; margin-bottom: 6px;
+}
+#hw-search-tool-root .map-howto-body { font-size: 14.5px; line-height: 1.8; }
+
+#hw-search-tool-root .number-field-label { font-weight: bold; font-size: 15px; margin-bottom: 6px; }
+#hw-search-tool-root .number-field-row { display: flex; align-items: center; gap: 8px; }
+#hw-search-tool-root .number-field-row input[type="text"] {
+  margin-top: 0; text-align: center; padding: 13px 6px;
+}
+#hw-search-tool-root .number-sep { font-weight: bold; color: var(--c-ink-soft); }
+#hw-search-tool-root .number-btn-row { display: flex; gap: 10px; margin-top: 20px; }
+#hw-search-tool-root .number-btn-reset {
+  flex: 1; background: #fff; color: var(--c-ink-soft);
+  border: 1.5px solid #C9CCC5; padding: 15px; font-size: 15.5px; font-weight: bold;
+  border-radius: 6px; cursor: pointer;
+}
+#hw-search-tool-root .number-btn-go {
+  flex: 2; background: var(--c-green); color: #fff; border: none;
+  padding: 15px; font-size: 15.5px; font-weight: bold;
+  border-radius: 6px; cursor: pointer; box-shadow: var(--shadow-1);
+}
+#hw-search-tool-root .number-btn-reset:disabled { cursor: wait; opacity: .68; }
+
+/* =============================================
+   マイページ CTA
+   ============================================= */
+#hw-search-tool-root .mypage-cta-section {
+  --mypage-gutter: 12px;
+  max-width: 580px; margin: 0 auto;
+  padding: 22px var(--mypage-gutter) 10px; background: #fff;
+}
+#hw-search-tool-root .mypage-cta-header { padding: 0 20px; text-align: center; }
+#hw-search-tool-root .mypage-guide-intro {
+  text-align: center; text-wrap: balance;
+}
+#hw-search-tool-root .mypage-cta-title {
+  font-size: 21px; color: var(--c-ink); font-weight: bold;
+  margin: 0 0 10px; line-height: 1.5; text-align: center;
+}
+#hw-search-tool-root .mypage-cta-intro {
+  font-size: 15px; color: var(--c-ink-soft); line-height: 1.8; margin: 0; text-align: center;
+}
+#hw-search-tool-root .mypage-cta-intro span { display: inline-block; max-width: 100%; }
+#hw-search-tool-root .mypage-details {
+  width: 100%; margin: 0 auto 12px;
+  border-color: var(--c-brick-line); background: #fff;
+}
+#hw-search-tool-root .mypage-details > summary {
+  color: var(--c-brick-dark); background: #FCF8F5;
+  font-size: 15px; text-align: center; padding-inline: 28px; text-wrap: balance;
+}
+#hw-search-tool-root .mypage-details > summary::after { right: 12px; }
+#hw-search-tool-root .mypage-details-content {
+  padding-top: 12px; background: #fff;
+  border-top: 1px solid var(--c-brick-line);
+}
+
+#hw-search-tool-root .mypage-features { margin: 20px 0 0; }
+#hw-search-tool-root .mypage-features-title { margin: 0 0 6px; color: var(--c-ink); font-size: 16px; line-height: 1.5; }
+#hw-search-tool-root .mypage-benefits { margin: 0; padding-left: 1.4em; font-size: 15px; line-height: 1.8; }
+#hw-search-tool-root .mypage-benefits > li { margin-bottom: 4px; }
+#hw-search-tool-root .mypage-access { margin: 16px auto 14px; max-width: 430px; }
+#hw-search-tool-root .mypage-register {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 48px; padding: 9px 10px; border-radius: 6px; text-align: center;
+  background: var(--c-brick-dark); color: #fff; font-size: 15px; font-weight: bold;
+  line-height: 1.5; text-decoration: none; overflow-wrap: anywhere;
+}
+#hw-search-tool-root .mypage-register:hover { text-decoration: underline; }
+#hw-search-tool-root .mypage-access-links {
+  display: flex; flex-wrap: wrap; justify-content: center; column-gap: 16px; text-align: center;
+}
+#hw-search-tool-root .mypage-access-links a {
+  display: inline-flex; align-items: center; padding: 4px 0; min-height: 44px;
+  color: var(--c-brick-dark); font-size: 14px; text-decoration: underline; text-underline-offset: .15em;
+}
+#hw-search-tool-root .mypage-cta-desc { font-size: 15px; color: var(--c-ink-soft); line-height: 1.8; margin-bottom: 10px; }
+
+/* ---- カルーセル ---- */
+#hw-search-tool-root .carousel-wrapper {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 0; padding: 0 10px; width: 100%;
+}
+#hw-search-tool-root .carousel-btn-container { flex: 0 0 38px; display: flex; justify-content: center; }
+#hw-search-tool-root .carousel-btn {
+  background: #fff; border: 1px solid var(--c-brick-line); color: var(--c-brick);
+  font-size: 17px; font-weight: bold; width: 38px; height: 38px;
+  border-radius: 50%; display: flex; justify-content: center; align-items: center;
+  cursor: pointer; box-shadow: var(--shadow-1); padding: 0; margin: 0;
+  transition: opacity .2s, background .15s;
+}
+#hw-search-tool-root .carousel-btn:hover { background: var(--c-brick-tint); }
+#hw-search-tool-root .carousel-btn.hidden,
+#hw-search-tool-root .carousel-btn:disabled { opacity: 0; pointer-events: none; }
+
+#hw-search-tool-root .card-carousel {
+  flex: 1 1 auto; display: flex; overflow-x: auto;
+  scroll-snap-type: x mandatory; gap: 15px; padding: 15px 5px;
+  -ms-overflow-style: none; scrollbar-width: none; scroll-behavior: smooth;
+}
+#hw-search-tool-root .card-carousel::-webkit-scrollbar { display: none; }
+
+#hw-search-tool-root .card-item {
+  flex: 0 0 100%; scroll-snap-align: center;
+  background: #fff;
+  border: 1px solid var(--c-line);
+  border-top: 4px solid var(--c-brick);
+  border-radius: 6px;
+  padding: 20px 24px 24px;
+  box-shadow: var(--shadow-2);
+  display: flex; flex-direction: column;
+}
+@media screen and (min-width: 600px) {
+  #hw-search-tool-root .card-item { flex: 0 0 calc(50% - 8px); }
+}
+#hw-search-tool-root .card-header-row { display: flex; justify-content: center; align-items: center; margin-bottom: 12px; }
+#hw-search-tool-root .card-badge {
+  display: inline-block; background-color: var(--c-brick-tint); color: var(--c-brick);
+  font-size: 12.5px; font-weight: bold; padding: 5px 14px; border-radius: 6px;
+  letter-spacing: .03em;
+}
+#hw-search-tool-root .card-title {
+  font-size: 18px; font-weight: bold; color: var(--c-ink);
+  margin: 0 0 12px; line-height: 1.4; text-align: center;
+}
+#hw-search-tool-root .card-desc { font-size: 15px; color: var(--c-ink-soft); line-height: 1.8; flex-grow: 1; margin-bottom: 18px; }
+#hw-search-tool-root .card-caution {
+  text-align: left; margin-bottom: 15px; font-size: 14px; color: var(--c-red);
+  background-color: var(--c-red-tint) !important; padding: 12px; border-radius: 4px;
+  border: 1px solid #E4C6C2; line-height: 1.7;
+}
+#hw-search-tool-root .card-btn {
+  display: block; width: 100%; background-color: var(--c-brick); color: #fff !important;
+  text-align: center; padding: 13px 0; border-radius: 6px;
+  min-height: 48px; font-size: 15px; font-weight: bold; text-decoration: none;
+  transition: background .15s; touch-action: manipulation; margin-top: auto;
+}
+#hw-search-tool-root .card-btn:hover { background: var(--c-brick-dark); }
+
+#hw-search-tool-root .carousel-indicators {
+  display: flex; justify-content: center; gap: 0; margin-top: 0; margin-bottom: 18px;
+}
+#hw-search-tool-root .indicator {
+  position: relative; width: 32px; height: 32px; background: transparent;
+  border: 0; padding: 0; appearance: none; -webkit-appearance: none;
+  cursor: pointer;
+}
+#hw-search-tool-root .indicator::before {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 8px; height: 8px; border-radius: 6px;
+  background-color: #DAD6D0; transform: translate(-50%, -50%);
+  transition: background-color .3s, width .3s;
+}
+#hw-search-tool-root .indicator.active::before { background-color: var(--c-brick); width: 22px; }
+@media screen and (min-width: 600px) {
+  #hw-search-tool-root .indicator:nth-child(3) { display: none; }
+}
+
+/* ---- 応募案内・問い合わせ ---- */
+#hw-search-tool-root .apply-guide-section { padding: 26px 20px; background-color: #fff; border-top: 1px dashed var(--c-line); }
+#hw-search-tool-root .apply-guide-title {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 16px; color: var(--c-ink); font-weight: bold; margin: 0 0 14px;
+  border-left: 4px solid var(--c-green); padding-left: 10px;
+}
+#hw-search-tool-root .apply-guide-text { font-size: 15px; line-height: 1.8; margin-bottom: 15px; }
+#hw-search-tool-root .warning-box {
+  background-color: var(--c-red-tint) !important;
+  border: 1px solid #E4C6C2;
+  padding: 15px; border-radius: 6px;
+  color: var(--c-ink); font-size: 14px; line-height: 1.8;
+}
+#hw-search-tool-root .contact-section {
+  text-align: center; padding: 24px 20px;
+  font-size: 15.5px; font-weight: bold; color: var(--c-ink);
+  border-top: 1px solid var(--c-line); line-height: 1.8; letter-spacing: .04em;
+}
+#hw-search-tool-root .contact-section .tel {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 18px; color: var(--c-green-dark);
+}
+
+/* =============================================
+   スマホ（〜600px）
+   ============================================= */
+@media screen and (max-width: 600px) {
+  #hw-search-tool-root { padding: 0; }
+  #hw-search-tool-root #wrapper {
+    padding: 16px 12px max(150px, calc(var(--hw-search-footer-height, 134px) + 16px));
+    width: 100%; max-width: 100%;
+  }
+  #hw-search-tool-root .btn-base { font-size: 15px; padding: 8px; min-height: 56px; }
+  #hw-search-tool-root .search-action-stack {
+    position: fixed; bottom: 0; left: 0; width: 100%; z-index: 999;
+    display: flex; flex-direction: column;
+  }
+  #hw-search-tool-root .searchbutton {
+    width: 100%; margin: 0; border-radius: 0;
+    padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
+    font-size: 19px;
+    box-shadow: 0 -1px 4px rgba(0,0,0,.15);
+  }
+  #hw-search-tool-root .floating-help-btn { font-size: 14px; min-height: 44px; padding: 8px 12px; }
+  #hw-search-tool-root .floating-condition {
+    display: flex; align-items: center; gap: 7px;
+    width: 100%;
+    background: var(--c-green-tint); border-top: 1px solid var(--c-green-line);
+    padding: 10px 15px; font-size: 14px; color: var(--c-green-dark); font-weight: bold;
+    white-space: nowrap; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; text-align: left;
+    pointer-events: auto;
+  }
+  #hw-search-tool-root #floating-condition-text { flex: 0 0 auto; }
+  #hw-search-tool-root .floating-condition::-webkit-scrollbar { display: none; }
+  #hw-search-tool-root .carousel-btn-container { display: none; }
+  #hw-search-tool-root .card-item { flex: 0 0 92%; padding: 16px 18px 20px; }
+  #hw-search-tool-root .mypage-cta-title { font-size: 19px; }
+  #hw-search-tool-root .tool-title-name { font-size: clamp(24px, calc(12.2vw - 12px), 40px); }
+  #hw-search-tool-root .tool-title-logo { width: 64px; height: 64px; }
+  #hw-search-tool-root .tool-title { gap: 10px; }
+  #hw-search-tool-root .tool-title-office { font-size: 18px; }
+}
+</style>
+
+<div id="hw-search-tool-root">
+
+<!-- ==== SVGアイコン定義（この1か所にまとめて再利用） ==== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="hwic-alert" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="hwic-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></symbol>
+  </defs>
+</svg>
+
+<div id="accessibility-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<span id="job-sub-locked-reason" class="sr-only">「こだわらない」を選択中のため、他の小分類は選択できません。</span>
+
+<div id="help-modal" class="modal-overlay" aria-hidden="true">
+  <div class="modal-content-help" role="dialog" aria-modal="true" aria-labelledby="help-modal-title" tabindex="-1">
+    <div class="modal-header">
+      <span id="help-modal-title" style="color:var(--c-green-dark); display:inline-flex; align-items:center; gap:7px;">ご利用案内・ご注意</span>
+      <button class="modal-close-btn" type="button" aria-label="利用案内を閉じる">×</button>
+    </div>
+    <div class="modal-body" style="padding: 20px;">
+      <div class="help-section-title" style="margin-top: 0;">操作方法について</div>
+      <ul class="help-list" style="margin-bottom: 25px;">
+        <li><strong>条件の選択：</strong>各項目からご希望の条件をタップして選択してください。選択した条件は画面下部に表示されます。</li>
+        <li><strong>検索の実行：</strong>「この条件で検索する」ボタンを押すと、ハローワーク公式サイトの検索結果が新しいタブで開きます。</li>
+        <li><strong>条件の保存：</strong>この条件を保存すると、同じブラウザーで次に開いたときに検索条件が自動でセットされます。</li>
+      </ul>
+      <div class="help-section-title">ご利用時の注意事項</div>
+      <div class="help-notes">
+        <p class="help-note-item">
+          <strong>【検索における網羅性について】</strong><br>
+          松山市内の地区指定は主要な町名を抽出するため、すべての求人が表示されるわけではありません。漏れなく確認したい場合は<strong>「松山市全域」</strong>を選択してください。
+        </p>
+      </div>
+      <details class="help-history-details">
+        <summary tabindex="0">お知らせ・更新履歴を見る</summary>
+        <ol class="help-history-list">
+          <li>
+            <span class="help-history-date">11月6日</span>
+            かんたん求人検索のデザイン変更と、地図の追加を行いました。
+          </li>
+          <li>
+            <span class="help-history-date">8月1日</span>
+            ハローワークインターネットサービスの最新仕様に合わせ、検索時のエラーや表示トラブルを防ぐための機能調整を行いました。これに伴い、一部の細かい条件指定を簡素化しております。あらかじめご了承ください。
+          </li>
+          <li>
+            <span class="help-history-date">4月1日</span>
+            かんたん求人検索を公開しました。
+          </li>
+        </ol>
+      </details>
+      <div style="text-align:center; margin-top:20px;">
+        <button class="modal-close-btn" type="button" style="padding:11px 28px; background:var(--c-green); color:#fff;">閉じる</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="job-modal-overlay" class="modal-overlay" aria-hidden="true">
+  <div class="modal-content-help" role="dialog" aria-modal="true" aria-labelledby="job-modal-title" tabindex="-1" style="padding: 0; padding-bottom: 70px; overflow: hidden; display: flex; flex-direction: column; max-height: 85vh;">
+    <div class="modal-header">
+      <span id="job-modal-title">職種詳細</span>
+    </div>
+    <div id="job-modal-body" style="padding: 0 20px 20px 20px; overflow-y: hidden; flex: 1; display: flex; flex-direction: column;"></div>
+    <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 15px; background: #fff; box-shadow: 0 -2px 8px rgba(0,0,0,0.08); border-radius: 0 0 6px 6px; display: flex; gap: 10px; box-sizing: border-box; z-index: 10;">
+      <button type="button" class="btn-cancel" id="job-btn-cancel">キャンセル</button>
+      <button type="button" class="btn-ok" id="job-btn-apply" style="background:var(--c-indigo);">決定</button>
+    </div>
+  </div>
+</div>
+
+<div id="msg-modal-overlay" class="modal-overlay" aria-hidden="true">
+  <div class="modal-content-msg" role="alertdialog" aria-modal="true" aria-labelledby="msg-modal-title" aria-describedby="msg-modal-text" tabindex="-1">
+    <div id="msg-modal-title" class="msg-title"></div>
+    <div id="msg-modal-text" class="msg-body"></div>
+    <div class="msg-buttons">
+      <button type="button" id="msg-btn-cancel" class="btn-cancel">キャンセル</button>
+      <button type="button" id="msg-btn-ok" class="btn-ok">OK</button>
+    </div>
+  </div>
+</div>
+
+<div id="wrapper">
+
+  <div class="display-toolbar">
+    <button class="floating-help-btn" type="button" aria-haspopup="dialog" aria-controls="help-modal">利用方法・注意事項</button>
+  </div>
+
+  <!-- ==================== タイトル（ここから） 不要なら「ここまで」の行まで削除 ==================== -->
+  <div class="tool-title"><img class="tool-title-logo" src="data:image/png;base64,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" width="96" height="96" alt=""><p style="margin:0;"><span class="tool-title-office">ハローワーク松山</span><span class="tool-title-name">かんたん求人検索</span></p></div>
+  <!-- ==================== タイトル（ここまで） ==================== -->
+
+  <!-- ==================== 案内 ==================== -->
+  <div class="intro-text">
+    <div class="intro-lead">
+      ハローワーク松山管轄の求人情報を、簡単な操作で検索することができます。
+    </div>
+    <div class="hwis-guide-box">
+      <p>
+        <strong>より詳細な条件で検索したい場合は、以下の公式サイトをご利用ください。</strong><br>
+        <span class="note-red">※リンク先の【もっと詳しい条件を入力する】から検索してください。</span>
+      </p>
+      <a href="https://www.hellowork.mhlw.go.jp/kensaku/GECA110010.do?action=initDisp&screenId=GECA110010#ID_kensaku_float_stop" target="_blank" rel="noopener noreferrer" class="hwis-link-btn">ハローワークインターネットサービスへ<svg class="icn" aria-hidden="true"><use href="#hwic-external"/></svg></a>
+      <div class="mypage-quick-links">
+        <a href="https://kyushoku.hellowork.mhlw.go.jp/kyushoku/GEAA040010.do?action=initDisp&screenId=GEAA040010" target="_blank" rel="noopener noreferrer" aria-label="求職者マイページにログイン（新しいタブで開きます）">マイページにログイン</a>
+        <span class="link-separator" aria-hidden="true">｜</span>
+        <a href="#mypage-guide">マイページのご案内はこちら</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. 地区 ==================== -->
+  <h2 class="section" style="margin-top: 1em;"><span class="step-num">1</span>地区を選択</h2>
+  <button type="button" id="area-furigana-toggle" class="area-furigana-toggle" aria-pressed="false"><span aria-hidden="true"></span>地区名・町名にふりがなをつける</button>
+
+  <div class="notice-box" style="margin-bottom: 20px;">
+    <div class="notice-title"><svg class="icn" aria-hidden="true"><use href="#hwic-alert"/></svg>エリア選択時のご注意</div>
+    <ul style="margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.8; color: #36423B;">
+      <li>同時に選択できる地域は5つまでです。</li>
+      <li>松山市全域を含む松山市内の地区は、1つだけ選択できます。</li>
+      <li>地区指定は主な町名のみです。漏れなく探す場合は「松山市全域」を推奨します。</li>
+    </ul>
+  </div>
+
+
+  <div class="sub-section">▼松山市内（1つのみ選択可）</div>
+  <div class="grid-container">
+    <div class="grid-item-2"><button type="button" id="btn-matsuyama_all" class="btn-base area-btn" aria-pressed="false" style="border-color:#B9BCB4; color:#26312B;">松山市全域</button></div>
+    <div class="grid-item-2"><button type="button" id="btn-east" class="btn-base area-btn" aria-pressed="false">城東・中央</button></div>
+    <div class="grid-item-2"><button type="button" id="btn-west" class="btn-base area-btn" aria-pressed="false">城西・中央</button></div>
+    <div class="grid-item-2"><button type="button" id="btn-north" class="btn-base area-btn" aria-pressed="false">城北</button></div>
+    <div class="grid-item-2"><button type="button" id="btn-south" class="btn-base area-btn" aria-pressed="false">城南</button></div>
+    <div class="grid-item-2"><button type="button" id="btn-joto" class="btn-base area-btn" aria-pressed="false">久米・小野</button></div>
+    <div class="grid-item-2"><button type="button" id="btn-josai" class="btn-base area-btn" aria-pressed="false">三津・垣生</button></div>
+    <div class="grid-item-2"><button type="button" id="btn-hojo" class="btn-base area-btn" aria-pressed="false">北条・島しょ</button></div>
+  </div>
+
+  <div class="sub-section" style="margin-top:14px;">▼周辺地域（複数選択可・合計5地域まで）</div>
+  <div class="grid-container">
+    <div class="grid-item-pc-2"><button type="button" id="btn-iyo" class="btn-base area-btn" aria-pressed="false">伊予市</button></div>
+    <div class="grid-item-pc-2"><button type="button" id="btn-toon" class="btn-base area-btn" aria-pressed="false">東温市</button></div>
+    <div class="grid-item-pc-3"><button type="button" id="btn-masaki" class="btn-base area-btn" aria-pressed="false">松前町</button></div>
+    <div class="grid-item-pc-3"><button type="button" id="btn-tobe" class="btn-base area-btn" aria-pressed="false">砥部町</button></div>
+    <div class="grid-item-pc-3"><button type="button" id="btn-kuma" class="btn-base area-btn" aria-pressed="false">久万高原町</button></div>
+  </div>
+
+  <div id="selectedAreaDisplay" role="status" aria-live="polite" aria-atomic="true">指定しない</div>
+  <div role="status" aria-live="polite">
+    <p id="area-split-note" class="area-split-note" hidden><strong>検索は2つに分かれます。</strong><br>松山市内の地区は町名で、周辺の市・町は町名で絞らずに探します。検索ボタンを押すと、それぞれの検索ボタンが出ます。</p>
+  </div>
+
+  <details class="area-map-details">
+    <summary>地図で選ぶ</summary>
+    <div class="svg-map-wrapper">
+      <p class="svg-map-note">地図をタップして地区を選択してください<span class="map-legend">緑：松山市内 ／ 青：周辺の市・町</span></p>
+      <svg class="area-map-svg" width="360" height="250" viewBox="0 0 360 250" role="group" aria-label="地区を選択する地図">
+        <!-- 松山市全域：地図左上の空き領域に配置（既存の全域ボタンをclickさせる） -->
+        <rect id="svg-matsuyama_all" class="map-region map-region-all" x="12" y="10" width="115" height="30" rx="4" role="button" tabindex="0" aria-label="松山市全域を選択" aria-pressed="false"
+              onclick="document.getElementById('btn-matsuyama_all').click()" />
+        <text id="text-matsuyama_all" class="map-text map-text-all" x="69.5" y="25">松山市全域</text>
+        <polygon id="svg-hojo" class="map-region" points="140,10 220,10 220,45 140,45" role="button" tabindex="0" aria-label="北条・島しょを選択" aria-pressed="false" onclick="document.getElementById('btn-hojo').click()" />
+        <text id="text-hojo" class="map-text" x="180" y="27">北条</text>
+        <polygon id="svg-north" class="map-region" points="80,45 220,45 220,80 80,80" role="button" tabindex="0" aria-label="城北を選択" aria-pressed="false" onclick="document.getElementById('btn-north').click()" />
+        <text id="text-north" class="map-text" x="150" y="62">城北</text>
+        <polygon id="svg-josai" class="map-region" points="20,80 80,80 80,145 20,145" role="button" tabindex="0" aria-label="三津・垣生を選択" aria-pressed="false" onclick="document.getElementById('btn-josai').click()" />
+        <text id="text-josai" class="map-text" x="50" y="112">三津</text>
+        <polygon id="svg-west" class="map-region" points="80,80 140,80 140,125 80,125" role="button" tabindex="0" aria-label="城西・中央を選択" aria-pressed="false" onclick="document.getElementById('btn-west').click()" />
+        <text id="text-west" class="map-text" x="110" y="102">城西</text>
+        <polygon id="svg-east" class="map-region" points="140,80 220,80 220,115 140,115" role="button" tabindex="0" aria-label="城東・中央を選択" aria-pressed="false" onclick="document.getElementById('btn-east').click()" />
+        <text id="text-east" class="map-text" x="180" y="97">城東</text>
+        <polygon id="svg-south" class="map-region" points="140,115 220,115 220,155 140,155" role="button" tabindex="0" aria-label="城南を選択" aria-pressed="false" onclick="document.getElementById('btn-south').click()" />
+        <text id="text-south" class="map-text" x="180" y="135">城南</text>
+        <polygon id="svg-joto" class="map-region" points="220,80 280,80 280,155 220,155" role="button" tabindex="0" aria-label="久米・小野を選択" aria-pressed="false" onclick="document.getElementById('btn-joto').click()" />
+        <text id="text-joto" class="map-text" x="250" y="117">久米</text>
+        <polygon id="svg-toon" class="map-region map-region-neighbor" points="280,80 340,80 340,155 280,155" role="button" tabindex="0" aria-label="東温市を選択" aria-pressed="false" onclick="document.getElementById('btn-toon').click()" />
+        <text id="text-toon" class="map-text map-text-neighbor" x="310" y="117">東温市</text>
+        <polygon id="svg-masaki" class="map-region map-region-neighbor" points="80,125 140,125 140,155 80,155" role="button" tabindex="0" aria-label="松前町を選択" aria-pressed="false" onclick="document.getElementById('btn-masaki').click()" />
+        <text id="text-masaki" class="map-text map-text-neighbor" x="110" y="140">松前町</text>
+        <polygon id="svg-iyo" class="map-region map-region-neighbor" points="20,145 80,145 80,155 140,155 140,195 20,195" role="button" tabindex="0" aria-label="伊予市を選択" aria-pressed="false" onclick="document.getElementById('btn-iyo').click()" />
+        <text id="text-iyo" class="map-text map-text-neighbor" x="80" y="175">伊予市</text>
+        <polygon id="svg-tobe" class="map-region map-region-neighbor" points="140,155 220,155 220,195 140,195" role="button" tabindex="0" aria-label="砥部町を選択" aria-pressed="false" onclick="document.getElementById('btn-tobe').click()" />
+        <text id="text-tobe" class="map-text map-text-neighbor" x="180" y="175">砥部町</text>
+        <polygon id="svg-kuma" class="map-region map-region-neighbor" points="220,155 340,155 340,235 140,235 140,195 220,195" role="button" tabindex="0" aria-label="久万高原町を選択" aria-pressed="false" onclick="document.getElementById('btn-kuma').click()" />
+        <text id="text-kuma" class="map-text map-text-neighbor" x="280" y="195">久万高原町</text>
+      </svg>
+    </div>
+  </details>
+  <div class="town-display-panel" hidden>
+    <div class="town-title">検索対象になる主な町名</div>
+    <div id="town-names-content" class="town-content">
+      地図やボタンを押してエリアを選択してください。
+    </div>
+  </div>
+
+  <!-- ==================== 2. 雇用形態 ==================== -->
+  <h2 class="section"><span class="step-num">2</span>雇用形態</h2>
+  <form name="empForm" class="grid-container">
+    <div class="grid-item-2"><input checked id="s4" name="radioEmp" type="radio" value=""/><label for="s4" class="btn-base chkLabel" style="border-color:#B9BCB4; color:#26312B;">指定しない</label></div>
+    <div class="grid-item-2"><input id="s1" name="radioEmp" type="radio" value="ippanCKBox=1,jyoukenBox=20260101003"/><label for="s1" class="btn-base chkLabel">正社員</label></div>
+    <div class="grid-item-2"><input id="s2" name="radioEmp" type="radio" value="ippanCKBox=1"/><label for="s2" class="btn-base chkLabel">フルタイム</label></div>
+    <div class="grid-item-2"><input id="s3" name="radioEmp" type="radio" value="ippanCKBox=2"/><label for="s3" class="btn-base chkLabel">パート</label></div>
+  </form>
+
+  <details class="compact-optional-details" style="margin-top:14px;">
+    <summary>派遣求人を除外する（任意）</summary>
+    <div class="details-content">
+      <form name="hakenForm" class="grid-container">
+        <div class="grid-item-2"><input id="h1" name="hakenBox" type="checkbox" value="yuuki"/><label for="h1" class="btn-base chkLabel">有期派遣を除く</label></div>
+        <div class="grid-item-2"><input id="h2" name="hakenBox" type="checkbox" value="muki"/><label for="h2" class="btn-base chkLabel">無期派遣を除く</label></div>
+      </form>
+    </div>
+  </details>
+
+  <!-- ==================== 3. 新着区分 ==================== -->
+  <h2 class="section"><span class="step-num">3</span>新着区分</h2>
+  <form name="arriveForm" class="grid-container">
+    <div class="grid-item-2"><input checked id="t3" name="radioArrive" type="radio" value=""/><label for="t3" class="btn-base chkLabel" style="border-color:#B9BCB4; color:#26312B;">指定しない</label></div>
+    <div class="grid-item-2"><input id="t1" name="radioArrive" type="radio" value="20260101001"/><label for="t1" class="btn-base chkLabel">新着(直近3日)</label></div>
+  </form>
+
+  <!-- ==================== 4. 職種 ==================== -->
+  <h2 class="section"><span class="step-num">4</span>職種から探す</h2>
+  <p style="font-size:.9em; color:var(--c-indigo); font-weight:bold; margin-top: 0;">※大分類は最大3つ、小分類は最大5つまで選択できます。</p>
+
+  <div id="job-cross-warning-msg" class="cross-exclusion-msg" role="alert" aria-live="assertive">
+    ※「仕事と子育て両立求人」または「シニア求人」を選択中は、職種を指定できません。
+  </div>
+
+  <details>
+    <summary class="job-filter-summary">職種を選ぶ（任意）<span id="job-filter-selection" class="job-filter-selection"></span></summary>
+    <div class="details-content">
+      <div class="grid-container job-options-grid">
+        <div class="grid-item-full"><button type="button" id="btn-job-0" class="btn-base job-btn-all active" aria-pressed="true">指定しない</button></div>
+        <div class="grid-item-2"><button type="button" id="btn-job-01" class="btn-base job-btn" aria-pressed="false">営業</button></div>
+        <div class="grid-item-2"><button type="button" id="btn-job-02" class="btn-base job-btn" aria-pressed="false">販売</button></div>
+        <div class="grid-item-2"><button type="button" id="btn-job-03" class="btn-base job-btn" aria-pressed="false"><span class="job-button-label">飲食<br>フードサービス</span></button></div>
+        <div class="grid-item-2"><button type="button" id="btn-job-04" class="btn-base job-btn" aria-pressed="false"><span class="job-button-label">事務<br>オフィスワーク</span></button></div>
+        <div class="grid-item-2"><button type="button" id="btn-job-05" class="btn-base job-btn" aria-pressed="false"><span class="job-button-label">警備<br>ビル管理</span></button></div>
+        <div class="grid-item-2"><button type="button" id="btn-job-06" class="btn-base job-btn" aria-pressed="false">保育・教育</button></div>
+        <div class="grid-item-2"><button type="button" id="btn-job-08" class="btn-base job-btn" aria-pressed="false">医療・看護・保健</button></div>
+        <div class="grid-item-2"><button type="button" id="btn-job-09" class="btn-base job-btn" aria-pressed="false">介護・福祉</button></div>
+        <div class="grid-item-2"><button type="button" id="btn-job-10" class="btn-base job-btn" aria-pressed="false">ドライバー・配達</button></div>
+        <div class="grid-item-2"><button type="button" id="btn-job-11" class="btn-base job-btn" aria-pressed="false"><span class="job-button-label">IT<br>エンジニア</span></button></div>
+        <div class="grid-item-2"><button type="button" id="btn-job-12" class="btn-base job-btn" aria-pressed="false">製造・工場</button></div>
+        <div class="grid-item-2"><button type="button" id="btn-job-14" class="btn-base job-btn" aria-pressed="false">建設・土木</button></div>
+        <div class="grid-item-2"><button type="button" id="btn-job-13" class="btn-base job-btn" aria-pressed="false">清掃・軽作業</button></div>
+        <div class="grid-item-2"><button type="button" id="btn-job-16" class="btn-base job-btn" aria-pressed="false">理容・美容</button></div>
+        <div class="grid-item-2"><button type="button" id="btn-job-07" class="btn-base job-btn" aria-pressed="false">管理・専門職</button></div>
+        <div class="grid-item-2"><button type="button" id="btn-job-15" class="btn-base job-btn" aria-pressed="false">農林・漁業</button></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ==================== 5. 条件 ==================== -->
+  <h2 class="section"><span class="step-num">5</span>条件を選ぶ</h2>
+  <form name="jyoukenForm" class="grid-container">
+    <div class="grid-item-2"><input id="j1" name="jyoukenBox" type="checkbox" value="20260101024"/><label for="j1" class="btn-base chkLabel">経験不問</label></div>
+    <div class="grid-item-2"><input id="j2" name="jyoukenBox" type="checkbox" value="20260101025"/><label for="j2" class="btn-base chkLabel">学歴不問</label></div>
+    <div class="grid-item-2"><input id="j3" name="jyoukenBox" type="checkbox" value="20260101026"/><label for="j3" class="btn-base chkLabel">資格不問</label></div>
+    <div class="grid-item-2"><input id="j4" name="jyoukenBox" type="checkbox" value="20260101016"/><label for="j4" class="btn-base chkLabel">完全週休2日(土日休)</label></div>
+    <div class="grid-item-2"><input id="j5" name="jyoukenBox" type="checkbox" value="20260101023"/><label for="j5" class="btn-base chkLabel">時間外労働なし</label></div>
+    <div class="grid-item-2"><input id="j6" name="jyoukenBox" type="checkbox" value="20260101027"/><label for="j6" class="btn-base chkLabel">転勤なし</label></div>
+    <div class="grid-item-2"><input id="j7" name="jyoukenBox" type="checkbox" value="20260101028"/><label for="j7" class="btn-base chkLabel">通勤手当あり</label></div>
+    <div class="grid-item-2"><input id="j8" name="jyoukenBox" type="checkbox" value="20260101029"/><label for="j8" class="btn-base chkLabel">マイカー通勤可</label></div>
+    <div class="grid-item-2"><input id="j9" name="jyoukenBox" type="checkbox" value="20260101030"/><label for="j9" class="btn-base chkLabel">書類選考なし</label></div>
+    <div class="grid-item-2"><input id="j10" name="jyoukenBox" type="checkbox" value="20260101031"/><label for="j10" class="btn-base chkLabel">駅近(徒歩10分以内)</label></div>
+  </form>
+
+  <details style="margin-top:20px;">
+    <summary>就業時間の希望を選択する（任意）</summary>
+    <div class="details-content">
+      <p style="font-size:14px; line-height:1.8; color:#A63831; margin:0 0 10px;">※就業時間を指定すると求人数が減る可能性があります。あらかじめご了承ください。</p>
+      <form name="timeForm" class="grid-container">
+        <div class="grid-item-full"><input id="t_time5" name="jyoukenBox" type="checkbox" value="20260101022"/><label for="t_time5" class="btn-base chkLabel">22時以後勤務なし</label></div>
+        <div class="grid-item-full"><input id="t_time1" name="jyoukenBox" type="checkbox" value="20260101018"/><label for="t_time1" class="btn-base chkLabel">8時以降開始</label></div>
+        <div class="grid-item-full"><input id="t_time2" name="jyoukenBox" type="checkbox" value="20260101019"/><label for="t_time2" class="btn-base chkLabel">10時以降開始</label></div>
+        <div class="grid-item-full"><input id="t_time3" name="jyoukenBox" type="checkbox" value="20260101020"/><label for="t_time3" class="btn-base chkLabel">17時までに終業</label></div>
+        <div class="grid-item-full"><input id="t_time4" name="jyoukenBox" type="checkbox" value="20260101021"/><label for="t_time4" class="btn-base chkLabel">18時までに終業</label></div>
+      </form>
+    </div>
+  </details>
+
+  <!-- ==================== 6. キーワード ==================== -->
+  <h2 class="section"><span class="step-num">6</span>キーワード・その他</h2>
+
+  <div id="keyword-feature-cross-warning-msg" class="cross-exclusion-msg" role="alert" aria-live="assertive">
+    ※職種を選択中は、「仕事と子育て両立求人」や「シニア求人」を指定できません。
+  </div>
+
+  <form name="kwForm" class="grid-container keyword-grid">
+    <div class="grid-item-full"><input checked id="u4" name="radioKw" type="radio" value=""/><label for="u4" class="btn-base chkLabel" style="border-color:#B9BCB4; color:#26312B;">指定しない</label></div>
+    <div class="grid-item-2"><input id="u6" name="radioKw" type="radio" value="シニア求人"/><label for="u6" class="btn-base chkLabel"><span class="keyword-title">シニア求人</span><span class="keyword-age">（60歳以上）</span></label></div>
+    <div class="grid-item-2"><input id="u2" name="radioKw" type="radio" value="仕事と子育て両立求人"/><label for="u2" class="btn-base chkLabel"><span class="keyword-title">仕事と子育て両立求人</span></label></div>
+    <div class="grid-item-full"><input id="u5" name="radioKw" type="radio" value="manual"/><label for="u5" class="btn-base chkLabel">自分で入力する</label></div>
+  </form>
+
+  <div id="FreeWord" style="display:none; margin-top: 15px;">
+    <div style="margin-bottom: 10px; font-size: 14px; color: var(--c-ink-soft); line-height: 1.8;" id="dynamic-explanation-text">
+      ※全体で50文字まで入力できます。半角で入力しても、確定後に自動で全角へ変換します。<br>下の入力欄に「一番町　事務」のようにスペースで区切って直接ご入力ください。
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+      <label for="FreeW" style="font-size:14px; font-weight:bold; color:#26312B;">フリーワード（町名・その他の希望条件）</label>
+      <span id="char-count" role="status" aria-live="polite" aria-atomic="true" style="font-size:14px; font-weight:bold; color:var(--c-green-dark);">残り入力：50文字</span>
+    </div>
+    <p id="freeword-match-note" style="margin:0 0 5px; font-size:14px; color:var(--c-ink-soft);">※語句を増やしても、求人が絞り込まれない場合があります。</p>
+    <input class="textarea" id="FreeW" maxlength="50" aria-describedby="dynamic-explanation-text freeword-match-note char-count" placeholder="例：一番町　子育て支援（全角スペースで区切る）" type="text" />
+  </div>
+
+  <!-- ==================== 検索条件・保存 ==================== -->
+  <div class="condition-summary">
+    <div class="condition-summary-title">現在の検索条件</div>
+    <div id="current-conditions-text"></div>
+    <div class="save-btn-container">
+      <button type="button" class="save-btn" id="btn-reset-cond">リセット</button>
+      <button type="button" class="save-btn" id="btn-save-cond" aria-describedby="condition-save-local-note">条件を保存</button>
+    </div>
+    <p class="condition-save-note" id="condition-save-local-note">条件はこのブラウザーに保存されます。ブラウザーのデータを削除すると、保存した条件も消えます。</p>
+    <p class="condition-mypage-note">検索条件や気になる求人をマイページに残したい方は、<a href="#mypage-guide">マイページのご案内はこちら</a>。この画面で保存した条件は、マイページに自動では引き継がれません。</p>
+  </div>
+
+  <p class="no-result-note"><strong>求人が見つからないとき（0件）は</strong><br>地区を「松山市全域」に変える、条件やキーワードを減らす、の順にお試しください。</p>
+
+  <div class="search-action-stack">
+  <div class="floating-condition">
+    
+    <span id="floating-condition-text"></span>
+  </div>
+
+  <button class="searchbutton" id="mainSearchBtn" type="button">この条件で検索する</button>
+  </div>
+
+  <!-- ==================== 番号検索 ==================== -->
+  <details class="bottom-info-container number-search-details" style="margin-top: 40px;">
+    <summary class="number-search-summary">求人番号・事業所番号で検索する（任意）</summary>
+    <div class="number-search-section">
+      <p class="number-search-lead">番号がわかっている場合は、ここから直接検索できます。<br><strong>※上の条件（エリアなど）はすべて無視されます。</strong></p>
+
+      <div class="map-howto-box">
+        <div class="map-howto-title">求人の詳しい「場所（地図）」を確認するには？</div>
+        <div class="map-howto-body">
+          検索結果から気になる求人を見つけたら、以下の手順で周辺地図を視覚的に確認できます。<br>
+          1. 求人の下部にある<strong>【詳細を表示】</strong>ボタンを押す<br>
+          2. 画面を少し下にスクロールし、<strong>「仕事内容」</strong>欄を見つける<br>
+          3. 「就業場所」の横にある<strong>【地図を表示】</strong>を押す
+        </div>
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <div class="number-field-label" id="job-number-label">【求人番号】</div>
+        <div class="number-field-row" role="group" aria-labelledby="job-number-label">
+          <label class="sr-only" for="kNo1">求人番号 前半5桁</label>
+          <input type="text" inputmode="numeric" pattern="\d*" id="kNo1" style="flex: 1;" maxlength="5" placeholder="5桁">
+          <span class="number-sep">-</span>
+          <label class="sr-only" for="kNo2">求人番号 後半8桁</label>
+          <input type="text" inputmode="numeric" pattern="\d*" id="kNo2" style="flex: 1.5;" maxlength="8" placeholder="8桁">
+        </div>
+      </div>
+
+      <div>
+        <div class="number-field-label" id="office-number-label">【事業所番号】</div>
+        <div class="number-field-row" role="group" aria-labelledby="office-number-label">
+          <label class="sr-only" for="jNo1">事業所番号 最初の4桁</label>
+          <input type="text" inputmode="numeric" pattern="\d*" id="jNo1" style="flex: 1.2;" maxlength="4" placeholder="4桁">
+          <span class="number-sep">-</span>
+          <label class="sr-only" for="jNo2">事業所番号 中央の6桁</label>
+          <input type="text" inputmode="numeric" pattern="\d*" id="jNo2" style="flex: 1.5;" maxlength="6" placeholder="6桁">
+          <span class="number-sep">-</span>
+          <label class="sr-only" for="jNo3">事業所番号 最後の1桁</label>
+          <input type="text" inputmode="numeric" pattern="\d*" id="jNo3" style="flex: 0.8;" maxlength="1" placeholder="1桁">
+        </div>
+      </div>
+
+      <div class="number-btn-row">
+        <button type="button" id="numberResetBtn" class="number-btn-reset">リセット</button>
+        <button type="button" id="numberSearchBtn" class="number-btn-go">番号で検索する</button>
+      </div>
+    </div>
+  </details>
+
+  <!-- ==================== マイページ ==================== -->
+  <div id="mypage-guide" class="bottom-info-container">
+    <div class="mypage-cta-section">
+      <header class="mypage-guide-intro">
+        <h3 class="mypage-cta-title">求職者マイページのご案内</h3>
+        <p class="mypage-cta-intro"><span>気になる求人を保存して、</span><span>あとでまとめて見比べられます。</span></p>
+      </header>
+
+      <div class="mypage-features">
+        <h4 class="mypage-features-title">マイページでできること</h4>
+        <ul class="mypage-benefits">
+          <li><strong>お気に入り登録</strong>：気になる求人を一覧で確認できます。</li>
+          <li><strong>検索条件の保存</strong>：前と同じ条件ですぐに検索できます。</li>
+          <li><strong>応募履歴の確認</strong>：応募した求人を振り返れます。</li>
+          <li><strong>おすすめ求人</strong>：ハローワークからの案内を確認できます。</li>
+        </ul>
+      </div>
+
+      <div class="mypage-access">
+        <a class="mypage-register" href="https://kyushoku.hellowork.mhlw.go.jp/kyushoku/GEAA020020.do?screenId=GEAA020020&amp;action=execRedirect&amp;nextScreenId=GEAA010010" target="_blank" rel="noopener noreferrer" aria-label="マイページを開設する（無料・新しいタブで開きます）">マイページを開設する（無料）<svg class="icn" aria-hidden="true"><use href="#hwic-external"/></svg></a>
+        <div class="mypage-access-links">
+          <a href="https://kyushoku.hellowork.mhlw.go.jp/kyushoku/GEAA040010.do?action=initDisp&amp;screenId=GEAA040010" target="_blank" rel="noopener noreferrer" aria-label="登録済みの方：ログインはこちら（新しいタブで開きます）">登録済みの方：ログインはこちら</a>
+          <a href="https://kyushoku.hellowork.mhlw.go.jp/kyushoku/GEAA530040.do?action=initDisp&amp;screenId=GEAA530040" target="_blank" rel="noopener noreferrer" aria-label="作成コードをお持ちの方（新しいタブで開きます）">作成コードをお持ちの方</a>
+        </div>
+      </div>
+
+      <details id="mypage-details" class="mypage-details">
+        <summary>マイページの詳しい案内を見る</summary>
+        <div class="mypage-details-content">
+          <div class="mypage-cta-header">
+            <p class="mypage-cta-desc">おすすめ求人の案内や、登録内容・紹介状の確認にも利用できます。求人検索だけなら、マイページを開設しなくても使えます。</p>
+            <p class="mypage-cta-desc">現在の状況に合わせて、以下のカードから<br>ご自身に当てはまるものを確認してください。</p>
+          </div>
+
+          <div class="carousel-wrapper">
+        <div class="carousel-btn-container">
+          <button type="button" class="carousel-btn left" id="carousel-left" aria-label="前のカードへ">＜</button>
+        </div>
+        <div class="card-carousel" id="card-carousel" role="region" aria-label="求職者マイページの案内">
+
+          <div class="card-item">
+            <div class="card-header-row">
+              <span class="card-badge">初めてご利用の方</span>
+            </div>
+            <h4 class="card-title">新規マイページ開設</h4>
+            <p class="card-desc">ハローワークのご利用が初めての方はこちら。スマホから「求職登録」と「マイページ開設」が同時に完了します。<br><br>スマホやパソコンから24時間いつでも登録可能です。ハローワークの開庁時間外でも、ご自宅にいながら事前に求職登録を完了させることができます。</p>
+            <div style="margin-top: auto;">
+              <a href="https://kyushoku.hellowork.mhlw.go.jp/kyushoku/GEAA020020.do?screenId=GEAA020020&action=execRedirect&nextScreenId=GEAA010010" target="_blank" rel="noopener noreferrer" class="card-btn">新規登録・開設はこちら</a>
+            </div>
+          </div>
+
+          <div class="card-item">
+            <div class="card-header-row">
+              <span class="card-badge">過去にハローワークを利用した方</span>
+            </div>
+            <h4 class="card-title">窓口でのアカウント連携</h4>
+            <p class="card-desc" style="margin-bottom: 10px;">過去（5年以内）にハローワークを利用・求職登録された方は、これまでの情報と連携させるため、お近くの窓口での手続きが必要です。<br>
+            <span style="font-size: .9em; color: #C0433A;">※同一のメールアドレスで重複して新規登録することはできません。</span></p>
+            <div class="card-caution">
+              <strong>【登録の手順】</strong><br>
+              窓口で<strong>「アカウント作成コード」</strong>を発行します。その後、ご自身のスマートフォン等でコードを入力し、登録を完了させてください。
+            </div>
+            <div style="margin-top: auto;">
+              <a href="https://kyushoku.hellowork.mhlw.go.jp/kyushoku/GEAA530040.do?action=initDisp&screenId=GEAA530040" target="_blank" rel="noopener noreferrer" class="card-btn">作成コードを入力する</a>
+            </div>
+          </div>
+
+          <div class="card-item">
+            <div class="card-header-row">
+              <span class="card-badge">すでに登録済みの方</span>
+            </div>
+            <h4 class="card-title">マイページにログイン</h4>
+            <p class="card-desc">すでにマイページをお持ちの方はこちら。ご登録のメールアドレスとパスワードでログインしてご利用ください。<br><br>お気に入り登録した求人情報の確認や、応募履歴の振り返り、ハローワークからの『おすすめ求人』のチェックなど、日々の就職活動の管理に幅広くご活用ください。</p>
+            <div style="margin-top: auto;">
+              <a href="https://kyushoku.hellowork.mhlw.go.jp/kyushoku/GEAA040010.do?action=initDisp&screenId=GEAA040010" target="_blank" rel="noopener noreferrer" class="card-btn">ログイン画面へ</a>
+            </div>
+          </div>
+
+        </div>
+        <div class="carousel-btn-container">
+          <button type="button" class="carousel-btn right" id="carousel-right" aria-label="次のカードへ">＞</button>
+        </div>
+          </div>
+
+          <div class="carousel-indicators" id="carousel-indicators">
+            <button type="button" class="indicator active" data-index="0" aria-label="マイページ案内 1枚目" aria-current="true" aria-controls="card-carousel"></button>
+            <button type="button" class="indicator" data-index="1" aria-label="マイページ案内 2枚目" aria-current="false" aria-controls="card-carousel"></button>
+            <button type="button" class="indicator" data-index="2" aria-label="マイページ案内 3枚目" aria-current="false" aria-controls="card-carousel"></button>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="apply-guide-section">
+      <h3 class="apply-guide-title">求人へのご応募について</h3>
+      <p class="apply-guide-text">
+        原則として、求人へご応募いただく際はハローワークが発行する<strong>「紹介状」</strong>が必要となります。
+      </p>
+      <p class="apply-guide-text" style="margin-bottom:8px; font-weight:bold;">オンライン自主応募をご利用の方へ</p>
+      <div class="warning-box">
+        <strong>【給付金等に関するご注意】</strong><br>
+        マイページから一部利用可能な「オンライン自主応募」は、応募者ご自身による直接応募の扱いとなり、ハローワークからの職業紹介には該当しません。<br>
+        そのため、ハローワークの紹介を要件とする<strong>各種給付金（再就職手当など）の支給対象外となる場合</strong>がございます。
+      </div>
+    </div>
+
+    <div class="contact-section">
+      お問い合わせ：ハローワーク松山<br>
+      <span class="tel">TEL: 089-917-8618</span>
+    </div>
+  </div>
+
+</div><!-- /#wrapper -->
+</div><!-- /#hw-search-tool-root -->
+
+<script type="text/javascript">
+(function() {
+  // スマホの固定検索枠の高さに合わせ、本文末尾が隠れないようにする。
+  function measureSearchFooter() {
+    var root = document.getElementById('hw-search-tool-root');
+    var stack = root && root.querySelector('.search-action-stack');
+    if (stack) root.style.setProperty('--hw-search-footer-height', Math.ceil(stack.getBoundingClientRect().height) + 'px');
+  }
+
+  function initializeSearchFooter() {
+    var root = document.getElementById('hw-search-tool-root');
+    var stack = root && root.querySelector('.search-action-stack');
+    if (!stack) return;
+    measureSearchFooter();
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(measureSearchFooter).observe(stack);
+    window.addEventListener('resize', measureSearchFooter);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureSearchFooter);
+  }
+
+  /* 町名データをすべて確実な全角スペース（ ）区切りに変更。最後尾にも必ず全角スペースを1つ追加。 */
+var areaData = {
+    "matsuyama_all": { name: "松山市全域", code: "38201", words: "" },
+    "east":  { name: "城東・中央", code: "38201", words: "一番町　二番町　三番町　千舟町　大街道　湊町　道後　石手　祝谷　東野　樽味　桑原　松末　" },
+    "west":  { name: "城西・中央", code: "38201", words: "大手町　南江戸　竹原　小栗　土居田　宮西　萱町　本町　花園町　藤原　保免　余戸　" },
+    "north": { name: "城北",     code: "38201", words: "潮見　久枝　和気　堀江　吉藤　谷町　御幸　鴨川　平田　山越　問屋町　内宮　安城寺　" },
+    "south": { name: "城南",     code: "38201", words: "石井　居相　古川　はなみずき　和泉　森松　井門　天山　朝生田　土居　北井門　小坂　" },
+    "joto":  { name: "久米・小野", code: "38201", words: "小野　久米　平井　鷹子　来住　湯の山　南久米　北久米　畑寺　水泥　福音寺　高井　" },
+    "josai": { name: "三津・垣生", code: "38201", words: "三津　高浜　味生　生石　垣生　空港通　富久　南吉田　梅津寺　北斎院　南斎院　別府　" },
+    "hojo":  { name: "北条・島しょ", code: "38201", words: "北条　浅海　立岩　難波　正岡　河野　由良　睦野　中島　大浦　粟井　柳原　八反地　" },
+    "iyo":    { name: "伊予市",     code: "38210", words: "" },
+    "toon":   { name: "東温市",     code: "38215", words: "" },
+    "masaki": { name: "松前町",     code: "38401", words: "" },
+    "tobe":   { name: "砥部町",     code: "38402", words: "" },
+    "kuma":   { name: "久万高原町", code: "38386", words: "" }
+  };
+
+  // 表示専用。地区キーで参照し、町名や検索条件には適用しない。
+  var areaFuriganaReadings = {
+    matsuyama_all: "まつやましぜんいき",
+    east: "じょうとう・ちゅうおう",
+    west: "じょうさい・ちゅうおう",
+    north: "じょうほく",
+    south: "じょうなん",
+    joto: "くめ・おの",
+    josai: "みつ・はぶ",
+    hojo: "ほうじょう・とうしょ",
+    iyo: "いよし",
+    toon: "とうおんし",
+    masaki: "まさきちょう",
+    tobe: "とべちょう",
+    kuma: "くまこうげんちょう"
+  };
+  // 町名一覧の表示専用。areaData.words の検索用文字列には触れない。
+  var townFuriganaReadings = {
+    一番町: "いちばんちょう", 二番町: "にばんちょう", 三番町: "さんばんちょう", 千舟町: "ちふねまち",
+    大街道: "おおかいどう", 湊町: "みなとまち", 道後: "どうご", 石手: "いして", 祝谷: "いわいだに",
+    東野: "ひがしの", 樽味: "たるみ", 桑原: "くわばら", 松末: "まつすえ",
+    大手町: "おおてまち", 南江戸: "みなみえど", 竹原: "たけわら", 小栗: "おぐり", 土居田: "どいだ",
+    宮西: "みやにし", 萱町: "かやまち", 本町: "ほんまち", 花園町: "はなぞのまち", 藤原: "ふじわら",
+    保免: "ほうめん", 余戸: "ようご",
+    潮見: "しおみ", 久枝: "ひさえだ", 和気: "わけ", 堀江: "ほりえ", 吉藤: "よしふじ", 谷町: "たにまち",
+    御幸: "みゆき", 鴨川: "かもがわ", 平田: "ひらた", 山越: "やまごえ", 問屋町: "といやちょう",
+    内宮: "うちみや", 安城寺: "あんじょうじ",
+    石井: "いしい", 居相: "いあい", 古川: "ふるかわ", 和泉: "いづみ", 森松: "もりまつ", 井門: "いど",
+    天山: "あまやま", 朝生田: "あそだ", 土居: "どい", 北井門: "きたいど", 小坂: "こさか",
+    小野: "おの", 久米: "くめ", 平井: "ひらい", 鷹子: "たかのこ", 来住: "きし", 湯の山: "ゆのやま",
+    南久米: "みなみくめ", 北久米: "きたくめ", 畑寺: "はたでら", 水泥: "みどろ", 福音寺: "ふくおんじ", 高井: "たかい",
+    三津: "みつ", 高浜: "たかはま", 味生: "みぶ", 生石: "いくし", 垣生: "はぶ", 空港通: "くうこうどおり",
+    富久: "とみひさ", 南吉田: "みなみよしだ", 梅津寺: "ばいしんじ", 北斎院: "きたさや",
+    南斎院: "みなみさや", 別府: "べふ",
+    北条: "ほうじょう", 浅海: "あさなみ", 立岩: "たていわ", 難波: "なんば", 正岡: "まさおか", 河野: "こうの",
+    由良: "ゆら", 睦野: "むつの", 中島: "なかじま", 大浦: "おおうら", 粟井: "あわい", 柳原: "やなぎはら",
+    八反地: "はったんじ"
+  };
+  var areaFuriganaEnabled = false;
+  var AREA_FURIGANA_STORAGE_KEY = "hw_search_area_town_furigana";
+
+  function formatNameRuby(name, reading) {
+    return reading ? '<ruby class="area-ruby">' + escapeHtml(name) +
+      '<rt aria-hidden="true">' + escapeHtml(reading) + '</rt></ruby>' : escapeHtml(name);
+  }
+
+  function formatTownName(name) {
+    return formatNameRuby(name, areaFuriganaEnabled && townFuriganaReadings[name]);
+  }
+
+  function formatAreaName(key) {
+    var name = areaData[key].name;
+    var reading = areaFuriganaEnabled ? areaFuriganaReadings[key] : "";
+    if (!reading) return escapeHtml(name);
+    var parts = name.split("・");
+    var readings = reading.split("・");
+    if (parts.length !== readings.length) return escapeHtml(name);
+    return parts.map(function(part, index) {
+      return formatNameRuby(part, readings[index]);
+    }).join("・");
+  }
+
+  function formatSelectedAreaNames() {
+    return selectedAreaKeys.length ? selectedAreaKeys.map(formatAreaName).join("、") : "指定しない";
+  }
+
+  function initializeAreaFurigana() {
+    var root = document.getElementById('hw-search-tool-root');
+    var toggle = root && root.querySelector('#area-furigana-toggle');
+    if (!toggle) return;
+    var buttons = root.querySelectorAll('.area-btn');
+    function render() {
+      toggle.setAttribute('aria-pressed', String(areaFuriganaEnabled));
+      root.classList.toggle('area-furigana-on', areaFuriganaEnabled);
+      buttons.forEach(function(button) {
+        var key = button.id.replace(/^btn-/, '');
+        if (!areaData[key]) return;
+        if (areaFuriganaEnabled) {
+          button.setAttribute('aria-label', areaData[key].name);
+          button.innerHTML = '<span class="area-ruby-label">' + formatAreaName(key) + '</span>';
+        } else {
+          button.removeAttribute('aria-label');
+          button.textContent = areaData[key].name;
+        }
+      });
+    }
+    try { areaFuriganaEnabled = localStorage.getItem(AREA_FURIGANA_STORAGE_KEY) === '1'; } catch (ignore) {}
+    render();
+    toggle.addEventListener('click', function() {
+      areaFuriganaEnabled = !areaFuriganaEnabled;
+      try { localStorage.setItem(AREA_FURIGANA_STORAGE_KEY, areaFuriganaEnabled ? '1' : '0'); } catch (ignore) {}
+      render();
+      updateAreaDisplay();
+      updateMapAndTowns();
+      updateConditionText();
+    });
+  }
+
+  var jobData = {
+    "01": { name: "営業", subs: {"0100":"こだわらない","0101":"不動産","0102":"自動車営業","0103":"金融・保険営業","0104":"その他の商品・サービス"} },
+    "02": { name: "販売", subs: {"0200":"こだわらない","0201":"コンビニ・スーパー","0202":"アパレル・医薬品・化粧品","0203":"ガソリンスタンド","0204":"店長","0205":"レジ係","0206":"その他"} },
+    "03": { name: "飲食・フードサービス", subs: {"0300":"こだわらない","0301":"接客","0302":"調理人","0303":"調理補助","0304":"店長","0305":"洗い場"} },
+    "04": { name: "事務・オフィスワーク", subs: {"0400":"こだわらない","0401":"総務・法務・広報・知的財産・会計","0402":"一般・受付事務","0403":"営業事務","0404":"医療事務","0405":"コールセンター","0406":"物流系事務","0407":"生産工程管理等事務","0408":"その他"} },
+    "05": { name: "警備・ビル管理", subs: {"0500":"こだわらない","0501":"施設警備","0502":"道路交通誘導","0503":"マンション・ビル等管理人","0504":"駐車場・駐輪場管理人","0505":"その他"} },
+    "06": { name: "保育・教育", subs: {"0600":"こだわらない","0601":"保育関係","0602":"学校等教員","0603":"習い事講師"} },
+    "07": { name: "管理・専門職", subs: {"0700":"こだわらない","0701":"役員・管理職","0702":"公認会計士・税理士・社労士","0703":"その他の経営・金融・保険の専門職"} },
+    "08": { name: "医療・看護・保健", subs: {"0800":"こだわらない","0801":"看護師・准看護師","0802":"看護助手・歯科助手","0803":"医療技術者","0804":"栄養士","0805":"その他"} },
+    "09": { name: "介護・福祉", subs: {"0900":"こだわらない","0901":"医療事務","0902":"介護・福祉の専門職","0903":"施設介護","0904":"訪問介護"} },
+    "10": { name: "ドライバー・配達", subs: {"1000":"こだわらない","1001":"配送・集荷","1002":"貨物自動車運転手","1003":"タクシー・バス・送迎車等運転手","1004":"その他"} },
+    "11": { name: "IT・エンジニア", subs: {"1100":"こだわらない","1101":"システムエンジニア","1102":"プロジェクトマネージャ等","1103":"ヘルプデスク","1104":"Webデザイナー"} },
+    "12": { name: "製造・工場", subs: {"1200":"こだわらない","1201":"生産設備オペレーター","1202":"機械組立設備オペレーター","1203":"製品製造・加工処理","1204":"その他"} },
+    "13": { name: "清掃・軽作業", subs: {"1300":"こだわらない","1301":"清掃","1302":"包装・ピッキング","1303":"洗い場（食器）","1304":"その他"} },
+    "14": { name: "建設・土木", subs: {"1400":"こだわらない","1401":"建設","1402":"土木","1403":"施工管理","1404":"製図・CADオペレーター","1405":"建築塗装"} },
+    "15": { name: "農林・漁業", subs: {"1500":"こだわらない","1501":"農業（造園・酪農などを含む）","1502":"林業","1503":"漁業"} },
+    "16": { name: "理容・美容", subs: {"1600":"こだわらない","1601":"理容師","1602":"美容師","1603":"理容・美容補助","1604":"エステティシャン","1605":"その他"} }
+  };
+
+  // キーワード・その他の定型選択のうち、公式サイトで特集求人として提供されるもの。
+  var keywordFeaturePresets = {
+    u2: { name: "仕事と子育て両立求人", parent: "20260101046", child: "20260101047" },
+    u6: { name: "シニア求人（60歳以上）", child: "20260424001" }
+  };
+
+  function getSelectedKeywordFeature() {
+    var kw = document.querySelector('#hw-search-tool-root input[name="radioKw"]:checked');
+    return kw ? keywordFeaturePresets[kw.id] || null : null;
+  }
+
+  var matsuyamaGroup = ["matsuyama_all", "east", "west", "north", "south", "joto", "josai", "hojo"];
+  var selectedAreaKeys = [];
+  var selectedJobs = {}; 
+  var FREE_WORD_FORMAT_VERSION = 2;
+  var syncedAreaWords = [];
+  
+  var currentEditingJobCode = null;
+  var searchLaunchInProgress = false;
+  
+  var jobModalDOMs = {};
+
+  // ==========================================
+  // SVG地図連動用関数
+  // ==========================================
+  function setControlDisabled(control, isDisabled, reasonId) {
+      if (!control) return;
+      if (isDisabled) control.classList.add('disabled');
+      else control.classList.remove('disabled');
+      if (control.tagName === 'BUTTON') control.disabled = isDisabled;
+      control.setAttribute('aria-disabled', isDisabled ? 'true' : 'false');
+      if (isDisabled && reasonId) control.setAttribute('aria-describedby', reasonId);
+      else control.removeAttribute('aria-describedby');
+  }
+
+  function syncPressedStates() {
+      document.querySelectorAll('#hw-search-tool-root .area-btn, #hw-search-tool-root .job-btn, #hw-search-tool-root .job-btn-all').forEach(function(btn) {
+          btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('#hw-search-tool-root .map-region').forEach(function(region) {
+          var key = region.id.replace('svg-', '');
+          var linkedButton = document.getElementById('btn-' + key);
+          var isPressed = linkedButton && linkedButton.classList.contains('active');
+          var isDisabled = linkedButton && linkedButton.disabled;
+          region.setAttribute('aria-pressed', isPressed ? 'true' : 'false');
+          region.setAttribute('aria-disabled', isDisabled ? 'true' : 'false');
+          region.setAttribute('tabindex', isDisabled ? '-1' : '0');
+          var describedBy = linkedButton ? linkedButton.getAttribute('aria-describedby') : '';
+          if (describedBy) region.setAttribute('aria-describedby', describedBy);
+          else region.removeAttribute('aria-describedby');
+      });
+  }
+
+  function updateMapAndTowns() {
+      var activeKeys = [];
+      document.querySelectorAll('#hw-search-tool-root .area-btn').forEach(function(btn) {
+          if (btn.classList.contains('active')) {
+              activeKeys.push(btn.id.replace('btn-', ''));
+          }
+      });
+
+      var matsuyamaAreas = ['hojo', 'north', 'josai', 'west', 'east', 'south', 'joto'];
+      var hasMatsuyamaAll = activeKeys.includes('matsuyama_all');
+
+      document.querySelectorAll('#hw-search-tool-root .map-region, #hw-search-tool-root .map-text').forEach(function(el){
+          el.classList.remove('active');
+      });
+
+      activeKeys.forEach(function(key) {
+          if (key === 'matsuyama_all') {
+              matsuyamaAreas.forEach(function(mk) {
+                  var poly = document.getElementById('svg-' + mk);
+                  var txt = document.getElementById('text-' + mk);
+                  if (poly) poly.classList.add('active');
+                  if (txt) txt.classList.add('active');
+              });
+              var allPoly = document.getElementById('svg-matsuyama_all');
+              var allTxt = document.getElementById('text-matsuyama_all');
+              if (allPoly) allPoly.classList.add('active');
+              if (allTxt) allTxt.classList.add('active');
+          } else {
+              var poly = document.getElementById('svg-' + key);
+              var txt = document.getElementById('text-' + key);
+              if (poly) poly.classList.add('active');
+              if (txt) txt.classList.add('active');
+          }
+      });
+
+      syncPressedStates();
+
+      updateAreaSplitNote();
+
+      var display = document.getElementById('town-names-content');
+      if (!display) return;
+      display.closest('.town-display-panel').hidden = activeKeys.length === 0;
+
+      if (activeKeys.length === 0) {
+          display.innerHTML = '<span style="color:#999;">地図やボタンを押してエリアを選択してください。</span>';
+          return;
+      }
+
+      var html = "";
+      
+      // 松山市全域の時は町名リストを出さず、メッセージだけにする
+      if (hasMatsuyamaAll) {
+          // もし松山市全域「以外」の他の市町（伊予など）も選ばれていれば、その分は出す
+          var otherKeys = activeKeys.filter(function(k) { return k !== 'matsuyama_all'; });
+          if (otherKeys.length === 0) {
+              html = "<span style='color:#333; font-weight:bold;'>" + formatAreaName('matsuyama_all') + "の求人を検索します。</span><br><span style='font-size:13px; color:#666;'>(細かい町名指定はありません)</span>";
+          } else {
+              html = "<div style='margin-bottom:8px; font-weight:bold; color:#333;'>" + formatAreaName('matsuyama_all') + "</div>";
+              if (typeof areaData !== 'undefined') {
+                  otherKeys.forEach(function(k) {
+                      html += "<div style='margin-bottom:8px; font-weight:bold; color:#333;'>" + formatAreaName(k) + "全域</div>";
+                  });
+              }
+          }
+      } else {
+          // 松山市全域が選ばれていない時は、選んだエリアの町名をズラッと出す
+          if (typeof areaData !== 'undefined') {
+              activeKeys.forEach(function(k) {
+                  if (areaData[k] && areaData[k].words) {
+                      var towns = areaData[k].words.split('　').filter(function(w){ return w.trim() !== ""; });
+                      if (towns.length > 0) {
+                          html += "<div style='margin-bottom:10px;'><strong style='color:var(--c-green-dark); font-size:14.5px;'>【" + formatAreaName(k) + "】</strong><br>" + towns.map(formatTownName).join('、') + "</div>";
+                      }
+                  } else if (areaData[k] && areaData[k].name) {
+                      // 伊予市など町名がないエリアの場合
+                      html += "<div style='margin-bottom:10px;'><strong style='color:var(--c-green-dark); font-size:14.5px;'>【" + formatAreaName(k) + "】</strong><br>全域</div>";
+                  }
+              });
+          }
+      }
+      
+      display.innerHTML = html;
+  }
+
+  function setupAutoTab(currentId, nextId, maxLength) {
+      var current = document.getElementById(currentId);
+      if(current) {
+          current.addEventListener('input', function() {
+              if (this.value.length >= maxLength) {
+                  var next = document.getElementById(nextId);
+                  if (next) next.focus();
+              }
+          });
+      }
+  }
+
+  var statusAnnouncementTimer = null;
+
+  function announceStatus(message) {
+      var status = document.getElementById('accessibility-status');
+      if (!status) return;
+      status.textContent = '';
+      if (statusAnnouncementTimer) window.clearTimeout(statusAnnouncementTimer);
+      statusAnnouncementTimer = window.setTimeout(function() {
+          status.textContent = message;
+      }, 30);
+  }
+
+  function beginSearchLaunch(button) {
+      if (searchLaunchInProgress) {
+          announceStatus('検索を開いています。しばらくお待ちください。');
+          return false;
+      }
+      searchLaunchInProgress = true;
+      if (button) {
+          button.disabled = true;
+          button.setAttribute('aria-disabled', 'true');
+          button.setAttribute('aria-busy', 'true');
+          button.setAttribute('aria-label', '検索を開いています');
+      }
+      announceStatus('検索を開いています。');
+      return true;
+  }
+
+  function endSearchLaunch(button) {
+      window.setTimeout(function() {
+          searchLaunchInProgress = false;
+          if (button) {
+              button.disabled = false;
+              button.removeAttribute('aria-disabled');
+              button.removeAttribute('aria-busy');
+              button.removeAttribute('aria-label');
+          }
+      }, 1500);
+  }
+
+  function getFocusableElements(container) {
+      if (!container) return [];
+      var selector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      return Array.prototype.slice.call(container.querySelectorAll(selector)).filter(function(el) {
+          return el.getClientRects().length > 0;
+      });
+  }
+
+  function openAccessibleModal(overlay) {
+      if (!overlay) return;
+      overlay._returnFocus = document.activeElement;
+      overlay.style.display = 'flex';
+      overlay.setAttribute('aria-hidden', 'false');
+      var dialog = overlay.querySelector('[role="dialog"], [role="alertdialog"]');
+      window.setTimeout(function() {
+          if (dialog && overlay.getAttribute('aria-hidden') === 'false') dialog.focus();
+      }, 0);
+  }
+
+  function closeAccessibleModal(overlay) {
+      if (!overlay) return;
+      var returnFocus = overlay._returnFocus;
+      overlay.style.display = 'none';
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay._returnFocus = null;
+      overlay._escapeAction = null;
+      if (returnFocus && document.contains(returnFocus) && !returnFocus.disabled) {
+          returnFocus.focus();
+      }
+  }
+
+  function getTopOpenModal() {
+      var openModals = Array.prototype.slice.call(document.querySelectorAll('#hw-search-tool-root .modal-overlay')).filter(function(overlay) {
+          return overlay.getAttribute('aria-hidden') === 'false';
+      });
+      return openModals.length ? openModals[openModals.length - 1] : null;
+  }
+
+  function handleModalKeyboard(event) {
+      var overlay = getTopOpenModal();
+      if (!overlay) return;
+
+      if (event.key === 'Escape') {
+          event.preventDefault();
+          if (typeof overlay._escapeAction === 'function') overlay._escapeAction();
+          else closeAccessibleModal(overlay);
+          return;
+      }
+
+      if (event.key !== 'Tab') return;
+      var focusable = getFocusableElements(overlay);
+      var dialog = overlay.querySelector('[role="dialog"], [role="alertdialog"]');
+      if (focusable.length === 0) {
+          event.preventDefault();
+          if (dialog) dialog.focus();
+          return;
+      }
+
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog || !overlay.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !overlay.contains(document.activeElement) || document.activeElement === dialog)) {
+          event.preventDefault();
+          first.focus();
+      }
+  }
+
+  function showMyModal(title, text, isConfirm, callback, confirmLabel) {
+    var overlay = document.getElementById('msg-modal-overlay');
+    if(!overlay) return;
+    
+    var titleEl = document.getElementById('msg-modal-title');
+    var textEl = document.getElementById('msg-modal-text');
+    if(titleEl) titleEl.innerText = title;
+    if(textEl) textEl.innerHTML = text;
+    
+    var btnOk = document.getElementById('msg-btn-ok');
+    var btnCancel = document.getElementById('msg-btn-cancel');
+    
+    if(btnOk && btnCancel) {
+        var newOk = btnOk.cloneNode(true);
+        var newCancel = btnCancel.cloneNode(true);
+        btnOk.parentNode.replaceChild(newOk, btnOk);
+        btnCancel.parentNode.replaceChild(newCancel, btnCancel);
+        
+        btnOk = document.getElementById('msg-btn-ok');
+        btnCancel = document.getElementById('msg-btn-cancel');
+
+        btnOk.style.display = '';
+        btnCancel.innerText = 'キャンセル';
+        if(isConfirm) {
+            btnCancel.style.display = 'block';
+            btnOk.innerText = confirmLabel || "検索する";
+        } else {
+            btnCancel.style.display = 'none';
+            btnOk.innerText = "OK";
+        }
+        openAccessibleModal(overlay);
+
+        var cancelModal = function() {
+            closeAccessibleModal(overlay);
+            if(callback) callback(false);
+        };
+        overlay._escapeAction = cancelModal;
+        btnOk.onclick = function() { closeAccessibleModal(overlay); if(callback) callback(true); };
+        btnCancel.onclick = cancelModal;
+    }
+  }
+
+  function splitFreeWords(value) {
+    if (!value) return [];
+    return value.trim().split(/[\s　]+/).filter(function(word) { return word !== ""; });
+  }
+
+  function uniqueFreeWords(words) {
+    var uniqueWords = [];
+    words.forEach(function(word) {
+      if (word && uniqueWords.indexOf(word) === -1) uniqueWords.push(word);
+    });
+    return uniqueWords;
+  }
+
+  function getAreaWordList(areaKeys) {
+    var words = [];
+    (areaKeys || []).forEach(function(key) {
+      if (areaData[key] && areaData[key].words) {
+        words = words.concat(splitFreeWords(areaData[key].words));
+      }
+    });
+    return uniqueFreeWords(words);
+  }
+
+  function formatFreeWords(words) {
+    return uniqueFreeWords(words).join("　");
+  }
+
+  function normalizeFreeWordCharacters(value) {
+    // 半角カナだけを互換変換し、「㈱」など既存の全角表記は変えない。
+    var normalized = String(value || '').replace(/[\uFF61-\uFF9F]+/g, function(chars) {
+      return chars.normalize('NFKC');
+    }).normalize('NFC');
+    return normalized.replace(/[!-~]/g, function(char) {
+      return String.fromCharCode(char.charCodeAt(0) + 0xFEE0);
+    }).replace(/[\s　]+/g, '　');
+  }
+
+  function normalizeFreeWordForSearch(value) {
+    return normalizeFreeWordCharacters(value).trim();
+  }
+
+  function normalizeFreeWordInput(input, trimEdges) {
+    if (!input) return;
+    var original = input.value;
+    var widthNormalized = normalizeFreeWordCharacters(original);
+    var normalized = trimEdges ? widthNormalized.trim() : widthNormalized;
+    if (original === normalized) return;
+    var removedLeading = trimEdges ? widthNormalized.length - widthNormalized.trimStart().length : 0;
+    var start = input.selectionStart;
+    var end = input.selectionEnd;
+    var direction = input.selectionDirection;
+    input.value = normalized;
+    if (typeof start === 'number' && typeof end === 'number') {
+      input.setSelectionRange(
+        Math.max(0, Math.min(normalizeFreeWordCharacters(original.slice(0, start)).length - removedLeading, normalized.length)),
+        Math.max(0, Math.min(normalizeFreeWordCharacters(original.slice(0, end)).length - removedLeading, normalized.length)),
+        direction || 'none'
+      );
+    }
+  }
+
+  function initializeFreeWordInput(input) {
+    var isComposing = false;
+    var refresh = function(trimEdges) {
+      normalizeFreeWordInput(input, trimEdges);
+      updateCharCount();
+      updateConditionText();
+    };
+    input.addEventListener('compositionstart', function() { isComposing = true; });
+    input.addEventListener('compositionend', function() {
+      isComposing = false;
+      refresh(false);
+    });
+    input.addEventListener('input', function(event) {
+      if (!isComposing && !event.isComposing) refresh(false);
+    });
+    input.addEventListener('blur', function() {
+      if (!isComposing) refresh(true);
+    });
+    input.addEventListener('paste', function(event) {
+      if (isComposing || !event.clipboardData) return;
+      var start = input.selectionStart;
+      var end = input.selectionEnd;
+      if (typeof start !== 'number' || typeof end !== 'number') return;
+      var pastedText = event.clipboardData.getData('text');
+      if (!pastedText) return;
+      var pasted = normalizeFreeWordCharacters(pastedText);
+      var nextValue = normalizeFreeWordCharacters(input.value.slice(0, start) + pasted + input.value.slice(end));
+      event.preventDefault();
+      if (nextValue.length > 50) {
+        showMyModal("文字数オーバー", "貼り付けるとフリーワードが50文字を超えます。<br>語句を少し減らしてから、もう一度貼り付けてください。", false);
+        return;
+      }
+      input.setRangeText(pasted, start, end, 'end');
+      refresh(false);
+    });
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function(char) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char];
+    });
+  }
+
+  function sanitizeAreaKeys(keys) {
+    var source = Array.isArray(keys) ? keys : [];
+    var result = [];
+    var matsuyamaKey = null;
+    var usedCodes = [];
+
+    source.forEach(function(key) {
+      if (!areaData[key]) return;
+      if (matsuyamaGroup.indexOf(key) !== -1) {
+        matsuyamaKey = key;
+        return;
+      }
+      var code = areaData[key].code;
+      if (usedCodes.indexOf(code) === -1 && usedCodes.length < 5) {
+        result.push(key);
+        usedCodes.push(code);
+      }
+    });
+
+    if (matsuyamaKey) {
+      result = result.slice(0, 4);
+      result.unshift(matsuyamaKey);
+    } else {
+      result = result.slice(0, 5);
+    }
+    return result;
+  }
+
+  function sanitizeSelectionMap(savedSelection, sourceData, maxParents, maxSubs) {
+    var result = {};
+    if (!savedSelection || typeof savedSelection !== 'object' || Array.isArray(savedSelection)) return result;
+
+    Object.keys(savedSelection).some(function(code) {
+      if (!sourceData[code] || !sourceData[code].subs) return false;
+      var rawSubs = Array.isArray(savedSelection[code]) ? savedSelection[code] : [];
+      var validSubs = uniqueFreeWords(rawSubs.filter(function(subCode) {
+        return Object.prototype.hasOwnProperty.call(sourceData[code].subs, subCode);
+      }));
+      var allCode = validSubs.filter(function(subCode) { return /00$/.test(subCode); });
+      validSubs = allCode.length > 0 ? [allCode[0]] : validSubs.slice(0, maxSubs);
+      if (validSubs.length > 0) result[code] = validSubs;
+      return Object.keys(result).length >= maxParents;
+    });
+    return result;
+  }
+
+  function buildSyncedFreeWord(nextAreaKeys) {
+    var freeW = document.getElementById('FreeW');
+    var currentWords = splitFreeWords(normalizeFreeWordForSearch(freeW ? freeW.value : ""));
+    var nextAreaWords = getAreaWordList(nextAreaKeys);
+    var areaWordsChanged = nextAreaWords.length !== syncedAreaWords.length || nextAreaWords.some(function(word, index) {
+      return word !== syncedAreaWords[index];
+    });
+
+    if (!areaWordsChanged) {
+      return {
+        areaWords: nextAreaWords,
+        value: formatFreeWords(currentWords)
+      };
+    }
+
+    var customWords = currentWords.filter(function(word) {
+      return syncedAreaWords.indexOf(word) === -1;
+    });
+    return {
+      areaWords: nextAreaWords,
+      value: formatFreeWords(nextAreaWords.concat(customWords))
+    };
+  }
+
+  function applySyncedFreeWord(syncResult) {
+    var freeW = document.getElementById('FreeW');
+    if (freeW) freeW.value = normalizeFreeWordForSearch(syncResult.value);
+    syncedAreaWords = syncResult.areaWords.slice();
+    updateCharCount();
+  }
+
+  function initializeManualFreeWord() {
+    var freeW = document.getElementById('FreeW');
+    var areaWords = getAreaWordList(selectedAreaKeys);
+    if (freeW && freeW.value.trim() === "") {
+      freeW.value = formatFreeWords(areaWords);
+    }
+    normalizeFreeWordInput(freeW, true);
+    syncedAreaWords = areaWords.slice();
+    updateCharCount();
+  }
+
+  function updateCharCount() {
+    var kw = document.querySelector('#hw-search-tool-root input[name="radioKw"]:checked');
+    var freeW = document.getElementById('FreeW');
+    var currentTotal = (kw && kw.id === 'u5' && freeW) ? freeW.value.length : 0;
+    var remain = 50 - currentTotal;
+    var countEl = document.getElementById('char-count');
+
+    if (freeW) freeW.maxLength = 50;
+    if (freeW) freeW.setAttribute('aria-invalid', remain < 0 ? 'true' : 'false');
+    if (countEl) {
+      countEl.innerText = "残り入力：" + (remain < 0 ? 0 : remain) + "文字";
+      countEl.style.color = remain <= 10 ? "var(--c-red)" : "var(--c-green-dark)";
+    }
+
+    var explanationText = document.getElementById('dynamic-explanation-text');
+    if (explanationText) {
+      if (getAreaWordList(selectedAreaKeys).length > 0) {
+        explanationText.innerHTML = "※1番で選択した地区の町名を入力欄に反映しています。不要な町名は削除できます。<br>半角で入力しても、確定後に自動で全角へ変換します。語句はスペースで区切ってください（全体で50文字まで）。";
+      } else {
+        explanationText.innerHTML = "※全体で50文字まで入力できます。半角で入力しても、確定後に自動で全角へ変換します。<br>追加したい町名や希望条件をスペースで区切って入力してください。";
+      }
+    }
+  }
+
+  function initJobModals() {
+      var container = document.getElementById('job-modal-body');
+      if(!container) return;
+      
+      for(var code in jobData) {
+          if(code === "0" || !jobData[code].subs) continue;
+          
+          var wrap = document.createElement('div');
+          wrap.id = 'job-sub-wrap-' + code;
+          wrap.style.display = 'none';
+
+          var info = document.createElement('div');
+          info.className = 'notice-box';
+          info.innerHTML = '最大<strong>5つ</strong>まで選択できます。';
+          wrap.appendChild(info);
+
+          var scrollBox = document.createElement('div');
+          scrollBox.style.maxHeight = '45vh';
+          scrollBox.style.overflowY = 'auto';
+          scrollBox.style.border = '1px solid #e0e0e0';
+          scrollBox.style.borderRadius = '4px';
+          scrollBox.style.padding = '8px';
+          scrollBox.style.backgroundColor = '#fafafa';
+
+          var grid = document.createElement('div');
+          grid.className = 'grid-container';
+
+          for(var subCode in jobData[code].subs) {
+              var subName = jobData[code].subs[subCode];
+              var item = document.createElement('div');
+              item.className = 'grid-item-full';
+
+              var input = document.createElement('input');
+              input.type = 'checkbox';
+              input.id = 'job-sub-' + subCode;
+              input.value = subCode;
+              input.dataset.parentCode = code;
+
+              var label = document.createElement('label');
+              label.htmlFor = 'job-sub-' + subCode;
+              label.className = 'btn-base chkLabel';
+              label.style.textAlign = 'left';
+              label.style.justifyContent = 'flex-start';
+              label.style.paddingLeft = '15px';
+              label.innerText = subName;
+
+              input.addEventListener('change', function() {
+                  var pCode = this.dataset.parentCode;
+                  var isAnyChecked = this.value.endsWith('00') && this.checked;
+                  var allInputs = document.querySelectorAll('#job-sub-wrap-' + pCode + ' input[type="checkbox"]');
+                  
+                  if (isAnyChecked) {
+                      allInputs.forEach(function(inp) {
+                          if (inp.value !== this.value) {
+                              inp.checked = false;
+                              inp.disabled = true;
+                              inp.setAttribute('aria-describedby', 'job-sub-locked-reason');
+                              var lbl = document.querySelector('#hw-search-tool-root label[for="' + inp.id + '"]');
+                              if (lbl) {
+                                  lbl.classList.add('locked');
+                                  lbl.setAttribute('aria-disabled', 'true');
+                                  lbl.setAttribute('aria-describedby', 'job-sub-locked-reason');
+                              }
+                          }
+                      }.bind(this));
+                  } else {
+                      var anyInput = document.querySelector('#job-sub-wrap-' + pCode + ' input[value$="00"]');
+                      if (anyInput && !anyInput.checked) {
+                          allInputs.forEach(function(inp) {
+                              inp.disabled = false;
+                              inp.removeAttribute('aria-describedby');
+                              var lbl = document.querySelector('#hw-search-tool-root label[for="' + inp.id + '"]');
+                              if (lbl) {
+                                  lbl.classList.remove('locked');
+                                  lbl.setAttribute('aria-disabled', 'false');
+                                  lbl.removeAttribute('aria-describedby');
+                              }
+                          });
+                      }
+                      
+                      var checkedBoxes = document.querySelectorAll('#job-sub-wrap-' + pCode + ' input[type="checkbox"]:checked');
+                      if(checkedBoxes.length > 5) {
+                          this.checked = false;
+                          showMyModal("選択できません", "小分類は5つまでしか選択できません。", false);
+                      }
+                  }
+              });
+
+              item.appendChild(input);
+              item.appendChild(label);
+              grid.appendChild(item);
+          }
+          scrollBox.appendChild(grid);
+          wrap.appendChild(scrollBox);
+          container.appendChild(wrap);
+          jobModalDOMs[code] = wrap;
+      }
+  }
+
+  function openJobModal(code) {
+      if (!selectedJobs[code] && Object.keys(selectedJobs).length >= 3) {
+          showMyModal("選択できません", "職種の大分類は3つまでしか選択できません。", false);
+          return;
+      }
+      currentEditingJobCode = code;
+      var titleEl = document.getElementById('job-modal-title');
+      if(titleEl) titleEl.innerText = jobData[code].name;
+      
+      for(var c in jobModalDOMs) { jobModalDOMs[c].style.display = 'none'; }
+      
+      var wrap = jobModalDOMs[code];
+      if(wrap) {
+          wrap.style.display = 'block';
+          var currentSelected = selectedJobs[code] || [];
+          var inputs = wrap.querySelectorAll('input[type="checkbox"]');
+          var isAnySelected = currentSelected.some(function(v) { return v.endsWith('00'); });
+          
+          inputs.forEach(function(input) { 
+              input.checked = (currentSelected.indexOf(input.value) !== -1); 
+              var lbl = document.querySelector('#hw-search-tool-root label[for="' + input.id + '"]');
+              var isLocked = isAnySelected && !input.value.endsWith('00');
+              input.disabled = isLocked;
+              if (isLocked) input.setAttribute('aria-describedby', 'job-sub-locked-reason');
+              else input.removeAttribute('aria-describedby');
+              if(lbl) {
+                  if (isLocked) {
+                      lbl.classList.add('locked');
+                      lbl.setAttribute('aria-disabled', 'true');
+                      lbl.setAttribute('aria-describedby', 'job-sub-locked-reason');
+                  } else {
+                      lbl.classList.remove('locked');
+                      lbl.setAttribute('aria-disabled', 'false');
+                      lbl.removeAttribute('aria-describedby');
+                  }
+              }
+          });
+      }
+      var overlay = document.getElementById('job-modal-overlay');
+      if(overlay) {
+          openAccessibleModal(overlay);
+          overlay._escapeAction = closeJobModal;
+      }
+  }
+
+  function closeJobModal() {
+      var overlay = document.getElementById('job-modal-overlay');
+      if(overlay) closeAccessibleModal(overlay);
+      if(currentEditingJobCode && jobModalDOMs[currentEditingJobCode]) {
+          jobModalDOMs[currentEditingJobCode].style.display = 'none';
+      }
+      currentEditingJobCode = null;
+  }
+
+  function applyJobModal() {
+      if(!currentEditingJobCode) return;
+      var wrap = jobModalDOMs[currentEditingJobCode];
+      if(wrap) {
+          var checkedBoxes = wrap.querySelectorAll('input[type="checkbox"]:checked');
+          if (checkedBoxes.length === 0) {
+              delete selectedJobs[currentEditingJobCode];
+          } else {
+              var arr = [];
+              checkedBoxes.forEach(function(cb) { arr.push(cb.value); });
+              selectedJobs[currentEditingJobCode] = arr;
+          }
+      }
+      renderJobButtons();
+      updateCrossExclusion();
+      closeJobModal();
+      updateConditionText();
+      announceStatus('職種の選択を更新しました。');
+  }
+
+  function renderJobButtons() {
+       document.querySelectorAll('#hw-search-tool-root .job-btn').forEach(function(btn) { btn.classList.remove('active'); });
+       var btn0 = document.getElementById('btn-job-0');
+       if(btn0) btn0.classList.remove('active');
+
+       if (Object.keys(selectedJobs).length === 0) {
+           if(btn0) btn0.classList.add('active');
+       } else {
+           for (var code in selectedJobs) {
+               var btn = document.getElementById('btn-job-' + code);
+               if(btn) btn.classList.add('active');
+           }
+       }
+       var selection = document.getElementById('job-filter-selection');
+       if (selection) {
+           var names = Object.keys(selectedJobs).map(function(key) { return jobData[key].name; });
+           selection.textContent = names.length ? '選択中：' + names.join('、') : '';
+       }
+       syncPressedStates();
+  }
+
+  function updateCrossExclusion() {
+      var isJobSelected = Object.keys(selectedJobs).length > 0;
+      var isKeywordFeatureSelected = !!getSelectedKeywordFeature();
+
+      document.querySelectorAll('#hw-search-tool-root .job-btn, #hw-search-tool-root .job-btn-all').forEach(function(btn) {
+          setControlDisabled(btn, isKeywordFeatureSelected, 'job-cross-warning-msg');
+      });
+      var jobMsg = document.getElementById('job-cross-warning-msg');
+      if (jobMsg) jobMsg.style.display = isKeywordFeatureSelected ? 'block' : 'none';
+
+      ['u2', 'u6'].forEach(function(id) {
+          var input = document.getElementById(id);
+          var label = document.querySelector('#hw-search-tool-root label[for="' + id + '"]');
+          var disabled = isJobSelected;
+          if (input) {
+              input.disabled = disabled;
+              if (disabled) input.setAttribute('aria-describedby', 'keyword-feature-cross-warning-msg');
+              else input.removeAttribute('aria-describedby');
+          }
+          setControlDisabled(label, disabled, 'keyword-feature-cross-warning-msg');
+      });
+      var keywordFeatureMsg = document.getElementById('keyword-feature-cross-warning-msg');
+      if (keywordFeatureMsg) keywordFeatureMsg.style.display = isJobSelected ? 'block' : 'none';
+      syncPressedStates();
+  }
+
+  function selectArea(key) {
+    var btn = document.getElementById('btn-' + key);
+    if(!btn || btn.classList.contains('disabled')) return;
+
+    var index = selectedAreaKeys.indexOf(key);
+    var isMatsuyama = matsuyamaGroup.indexOf(key) !== -1;
+    var nextSelectedKeys = selectedAreaKeys.slice();
+
+    if (isMatsuyama) {
+      if (index !== -1) {
+          nextSelectedKeys.splice(index, 1);
+      } else {
+          nextSelectedKeys = nextSelectedKeys.filter(function(k) { return matsuyamaGroup.indexOf(k) === -1; });
+          nextSelectedKeys.push(key);
+      }
+    } else {
+      if (index === -1) { nextSelectedKeys.push(key); } 
+      else { nextSelectedKeys.splice(index, 1); }
+    }
+
+    var currentKw = document.querySelector('#hw-search-tool-root input[name="radioKw"]:checked');
+    var pendingManualSync = null;
+    if (currentKw && currentKw.id === 'u5') {
+      pendingManualSync = buildSyncedFreeWord(nextSelectedKeys);
+      if (pendingManualSync.value.length > 50) {
+        showMyModal("文字数オーバー", "地区を変更するとフリーワードが50文字を超えます。<br>追加した語句を少し減らしてから、もう一度地区を選択してください。", false);
+        return;
+      }
+    }
+
+    if (nextSelectedKeys.length > selectedAreaKeys.length) { 
+        var uniqueCodes = [];
+        var testAreaWords = "";
+        nextSelectedKeys.forEach(function(k) {
+            var c = areaData[k].code;
+            if(uniqueCodes.indexOf(c) === -1) uniqueCodes.push(c);
+            if (areaData[k].words) testAreaWords += areaData[k].words;
+        });
+        
+        if (uniqueCodes.length > 5) {
+            showMyModal("選択できません", "ハローワークの仕様上、同時に選択できる地域（市区町村）は5つまでです。", false);
+            return;
+        }
+
+        if (normalizeFreeWordForSearch(testAreaWords).length > 50) {
+            showMyModal("文字数オーバー", "選択した地区の町名が50文字を超えます。<br>地区を選び直してください。", false);
+            return;
+        }
+    }
+
+    selectedAreaKeys = nextSelectedKeys;
+
+    if (pendingManualSync) applySyncedFreeWord(pendingManualSync);
+
+    var allBtns = document.querySelectorAll('#hw-search-tool-root .area-btn');
+    for(var i=0; i<allBtns.length; i++) allBtns[i].classList.remove('active');
+    
+    selectedAreaKeys.forEach(function(k){
+        var b = document.getElementById('btn-' + k);
+        if(b) b.classList.add('active');
+    });
+
+    updateAreaDisplay();
+    updateManualKeywordDisplay();
+    updateConditionText();
+    // ここでSVGマップと連動させる
+    updateMapAndTowns();
+  }
+
+  function updateAreaDisplay() {
+    var display = document.getElementById('selectedAreaDisplay');
+    if(!display) return;
+    display.innerHTML = (selectedAreaKeys.length ? "選択中: " : "") + formatSelectedAreaNames();
+  }
+
+  function updateManualKeywordDisplay() {
+    var freeWordContainer = document.getElementById('FreeWord');
+    var u5 = document.getElementById('u5');
+    if (u5 && u5.checked) { 
+        if(freeWordContainer) freeWordContainer.style.display = 'block'; 
+    } else {
+        if(freeWordContainer) freeWordContainer.style.display = 'none';
+        var freeW = document.getElementById('FreeW');
+        if(freeW) freeW.value = '';
+        syncedAreaWords = [];
+    }
+    
+    updateCharCount();
+  }
+
+  function updateConditionText() {
+    var html = '<table class="cond-table">';
+    
+    var areaHtml = formatSelectedAreaNames();
+    html += '<tr><th>エリア</th><td>' + areaHtml + '</td></tr>';
+
+    var emp = document.querySelector('#hw-search-tool-root input[name="radioEmp"]:checked');
+    var empLabel = emp ? document.querySelector('#hw-search-tool-root label[for="' + emp.id + '"]') : null;
+    var empText = empLabel ? escapeHtml(empLabel.textContent) : "";
+    var hakenText = [];
+    var h1 = document.getElementById('h1');
+    var h2 = document.getElementById('h2');
+    if(h1 && h1.checked) hakenText.push("有期派遣除く");
+    if(h2 && h2.checked) hakenText.push("無期派遣除く");
+    if(hakenText.length > 0) {
+        empText += " <br><span style='font-size:0.9em;color:#666;'>(" + hakenText.map(escapeHtml).join("・") + ")</span>";
+    }
+    if(empText === "") empText = "指定しない";
+    html += '<tr><th>雇用形態</th><td>' + empText + '</td></tr>';
+
+    var arrive = document.querySelector('#hw-search-tool-root input[name="radioArrive"]:checked');
+    var arriveLabel = arrive ? document.querySelector('#hw-search-tool-root label[for="' + arrive.id + '"]') : null;
+    var arrivePlain = (arrive && arrive.value !== "" && arriveLabel) ? arriveLabel.textContent : "指定しない";
+    html += '<tr><th>新着区分</th><td>' + escapeHtml(arrivePlain) + '</td></tr>';
+
+    var jobNames = [];
+    var jobText = "";
+    if (Object.keys(selectedJobs).length === 0) {
+        jobText = "指定しない";
+    } else {
+        for (var c in selectedJobs) {
+            var subNames = [];
+            selectedJobs[c].forEach(function(sc) { if (jobData[c] && jobData[c].subs[sc]) subNames.push(escapeHtml(jobData[c].subs[sc])); });
+            if (jobData[c]) jobNames.push("・" + escapeHtml(jobData[c].name) + "<br><span style='font-size:0.9em;color:#666;'>" + subNames.join("、") + "</span>");
+        }
+        jobText = jobNames.join("<br>");
+    }
+    html += '<tr><th>職種</th><td>' + jobText + '</td></tr>';
+    
+    var keywordFeature = getSelectedKeywordFeature();
+    var featureText = keywordFeature ? escapeHtml(keywordFeature.name) : "指定しない";
+    html += '<tr><th>特集求人</th><td>' + featureText + '</td></tr>';
+
+    var jyoukenNames = [];
+    var jyoukenChecks = document.querySelectorAll('#hw-search-tool-root input[name="jyoukenBox"]:checked');
+    jyoukenChecks.forEach(function(c){ 
+        var lbl = document.querySelector('#hw-search-tool-root label[for="' + c.id + '"]');
+        if(lbl) jyoukenNames.push(lbl.textContent);
+    });
+    var jText = jyoukenNames.length > 0 ? jyoukenNames.map(escapeHtml).join("、<br>") : "指定しない";
+    html += '<tr><th>条件・時間</th><td>' + jText + '</td></tr>';
+
+    var kw = document.querySelector('#hw-search-tool-root input[name="radioKw"]:checked');
+    var kwPlain = "";
+    var freeW = document.getElementById('FreeW');
+    var manualKw = freeW ? freeW.value.trim() : "";
+    if(manualKw && kw && kw.id === 'u5') { 
+        kwPlain = manualKw;
+    }
+    if(kwPlain === "") { kwPlain = "指定しない"; }
+    var kwText = escapeHtml(kwPlain);
+    html += '<tr><th>キーワード</th><td>' + kwText + '</td></tr>';
+
+    html += '</table>';
+
+    var condText = document.getElementById('current-conditions-text');
+    if(condText) condText.innerHTML = html;
+    
+    var floatText = "";
+    if (arrivePlain !== "指定しない") floatText += " / " + arrivePlain;
+    if (Object.keys(selectedJobs).length > 0) floatText += " / " + Object.keys(selectedJobs).map(k=>jobData[k].name).join("・");
+    if (keywordFeature) floatText += " / 特集:" + keywordFeature.name;
+    if (jyoukenNames.length > 0) floatText += " / " + jyoukenNames.join("・");
+    if (kwPlain !== "指定しない") floatText += " / " + kwPlain;
+    var floatEl = document.getElementById('floating-condition-text');
+    if(floatEl) floatEl.innerHTML = areaHtml + escapeHtml(floatText);
+    updateAreaSplitNote();
+    measureSearchFooter();
+  }
+
+  function readSavedConditions() {
+    try {
+      var raw = localStorage.getItem('hw_search_conditions');
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+    } catch (error) {
+      try { localStorage.removeItem('hw_search_conditions'); } catch (ignore) {}
+      announceStatus('保存条件を読み込めなかったため、初期状態で開始します。');
+      return null;
+    }
+  }
+
+  function saveConditions() {
+    var freeW = document.getElementById('FreeW');
+    normalizeFreeWordInput(freeW, true);
+    updateCharCount();
+    updateConditionText();
+    var state = { 
+        freeWordFormatVersion: FREE_WORD_FORMAT_VERSION,
+        areaKeys: selectedAreaKeys, 
+        radios: {}, checkboxes: {}, 
+        freeWord: freeW ? freeW.value : "",
+        jobs: selectedJobs
+    };
+    var radios = document.querySelectorAll('#hw-search-tool-root input[type="radio"]');
+    radios.forEach(function(r) { if(r.checked) state.radios[r.name] = r.id; });
+    var checks = document.querySelectorAll('#hw-search-tool-root input[type="checkbox"]');
+    checks.forEach(function(c) { state.checkboxes[c.id] = c.checked; });
+
+    try {
+        localStorage.setItem('hw_search_conditions', JSON.stringify(state));
+        showMyModal("保存完了", "現在の検索条件をブラウザに保存しました。<br>次回開いた時に自動で読み込まれます。", false);
+    } catch (error) {
+        showMyModal("保存できません", "このブラウザでは検索条件を保存できませんでした。<br>検索自体はそのまま利用できます。", false);
+    }
+  }
+
+  function loadConditionsAuto() {
+    var saved = readSavedConditions();
+    if(saved) {
+        var state = saved;
+        selectedAreaKeys = sanitizeAreaKeys(state.areaKeys);
+        selectedAreaKeys.forEach(function(k){
+            var b = document.getElementById('btn-' + k);
+            if(b) b.classList.add('active');
+        });
+        updateAreaDisplay();
+
+        selectedJobs = sanitizeSelectionMap(state.jobs, jobData, 3, 5);
+        renderJobButtons();
+        
+        // 旧版の重点分野や、画面からなくなった選択肢は復元しない。
+        for(var name in (state.radios || {})) {
+            var el = document.getElementById(state.radios[name]);
+            if(el) el.checked = true;
+        }
+        for(var id in (state.checkboxes || {})) {
+            var el = document.getElementById(id);
+            if(el) el.checked = state.checkboxes[id];
+        }
+        var selectedKw = document.querySelector('#hw-search-tool-root input[name="radioKw"]:checked');
+        if (selectedKw && keywordFeaturePresets[selectedKw.id] && Object.keys(selectedJobs).length > 0) {
+            var defaultKw = document.getElementById('u4');
+            if (defaultKw) defaultKw.checked = true;
+        }
+        var u5 = document.getElementById('u5');
+        var freeW = document.getElementById('FreeW');
+        var savedAreaWords = getAreaWordList(selectedAreaKeys);
+        if(freeW && u5 && u5.checked) {
+            if(state.freeWordFormatVersion === FREE_WORD_FORMAT_VERSION) {
+                freeW.value = typeof state.freeWord === 'string' ? state.freeWord : "";
+            } else {
+                freeW.value = formatFreeWords(savedAreaWords.concat(splitFreeWords(typeof state.freeWord === 'string' ? state.freeWord : "")));
+            }
+            normalizeFreeWordInput(freeW, true);
+            syncedAreaWords = savedAreaWords.slice();
+        }
+
+    }
+    updateCrossExclusion();
+    updateManualKeywordDisplay();
+    updateConditionText();
+    // ここでSVGマップも読み込み直後に連動させる
+    updateMapAndTowns();
+  }
+
+  function resetAll() {
+    showMyModal("確認", "選択した条件をすべてリセットしますか？<br>（保存されている条件も消去されます）", true, function(result){
+        if(!result) return;
+        selectedAreaKeys = [];
+        selectedJobs = {};
+        syncedAreaWords = [];
+        
+        var btns = document.querySelectorAll('#hw-search-tool-root .area-btn');
+        for(var i=0; btns.length > i; i++) btns[i].classList.remove('active');
+        
+        var allBtnBase = document.querySelectorAll('#hw-search-tool-root .btn-base');
+        for(var i=0; i<allBtnBase.length; i++) allBtnBase[i].classList.remove('disabled');
+        var allLabels = document.querySelectorAll('#hw-search-tool-root label');
+        for(var i=0; i<allLabels.length; i++) allLabels[i].classList.remove('disabled');
+        
+        var jobMsg = document.getElementById('job-cross-warning-msg');
+        if(jobMsg) jobMsg.style.display = 'none';
+
+        var s4 = document.getElementById('s4');
+        var t3 = document.getElementById('t3');
+        var u4 = document.getElementById('u4');
+        if(s4) s4.checked = true;
+        if(t3) t3.checked = true;
+        if(u4) u4.checked = true; 
+        
+        var jyoukenChecks = document.querySelectorAll('#hw-search-tool-root input[name="jyoukenBox"]');
+        jyoukenChecks.forEach(function(c) { c.checked = false; });
+        var hakenChecks = document.querySelectorAll('#hw-search-tool-root input[name="hakenBox"]');
+        hakenChecks.forEach(function(c) { c.checked = false; });
+        
+        var freeW = document.getElementById('FreeW');
+        var freeWordContainer = document.getElementById('FreeWord');
+        if(freeW) freeW.value = "";
+        if(freeWordContainer) freeWordContainer.style.display = 'none';
+        
+        updateAreaDisplay();
+        renderJobButtons();
+        updateCrossExclusion();
+        
+        try { localStorage.removeItem('hw_search_conditions'); } catch (error) {
+            announceStatus('保存条件を削除できませんでした。画面上の条件はリセットされています。');
+        }
+        updateManualKeywordDisplay();
+        updateConditionText();
+        
+        // リセット時にもSVGマップの光を消す
+        updateMapAndTowns();
+        announceStatus('すべての検索条件をリセットしました。');
+    }, "リセットする");
+  }
+
+  // 市内地区の町名は、送信すると周辺の市・町にも共通でかかる。その組み合わせのときだけ検索を2つに分ける。
+  function getAreaSplit() {
+    var cityKeys = selectedAreaKeys.filter(function(key) { return matsuyamaGroup.indexOf(key) !== -1; });
+    var neighborKeys = selectedAreaKeys.filter(function(key) { return matsuyamaGroup.indexOf(key) === -1; });
+    var townWords = getAreaWordList(cityKeys);
+    if (!townWords.length || !neighborKeys.length) return null;
+    var kw = document.querySelector('#hw-search-tool-root input[name="radioKw"]:checked');
+    if (kw && kw.id === 'u5') {
+      // 手入力で町名をすべて消した場合は、分けなくても漏れない。
+      var freeW = document.getElementById('FreeW');
+      var words = splitFreeWords(normalizeFreeWordForSearch(freeW ? freeW.value : ""));
+      if (!words.some(function(word) { return townWords.indexOf(word) !== -1; })) return null;
+    }
+    return { cityKeys: cityKeys, neighborKeys: neighborKeys, townWords: townWords };
+  }
+
+  function updateAreaSplitNote() {
+    var note = document.getElementById('area-split-note');
+    if (note) note.hidden = !getAreaSplit();
+  }
+
+  // targetAreaKeys と excludedWords は、検索を2つに分けるときだけ渡す。
+  function buildSearchPayload(targetAreaKeys, excludedWords) {
+    var validationErrors = [];
+    var areaKeys = targetAreaKeys || (Array.isArray(selectedAreaKeys) ? selectedAreaKeys : []);
+    var uniqueCodes = [];
+    var matsuyamaKeys = [];
+
+    areaKeys.forEach(function(key) {
+      if (!areaData[key]) {
+        validationErrors.push("選択された地区の情報を確認できません。地区を選び直してください。");
+        return;
+      }
+      var code = areaData[key].code;
+      if (uniqueCodes.indexOf(code) !== -1) {
+        validationErrors.push("同じ市区町村が重複して選択されています。地区を選び直してください。");
+      } else {
+        uniqueCodes.push(code);
+      }
+      if (matsuyamaGroup.indexOf(key) !== -1) matsuyamaKeys.push(key);
+    });
+
+    if (matsuyamaKeys.length > 1) {
+      validationErrors.push("松山市内の地区は1つだけ選択できます。地区を選び直してください。");
+    }
+    if (uniqueCodes.length > 5) {
+      validationErrors.push("同時に選択できる地域（市区町村）は5つまでです。");
+    }
+    var keywordFeature = getSelectedKeywordFeature();
+    if (Object.keys(selectedJobs).length > 0 && keywordFeature) {
+      validationErrors.push("職種と特集求人は同時に指定できません。どちらか一方を解除してください。");
+    }
+
+    var kw = document.querySelector('#hw-search-tool-root input[name="radioKw"]:checked');
+    var freeW = document.getElementById('FreeW');
+    var freeWordParts = [];
+    if (kw && kw.id === 'u5') {
+      freeWordParts.push(freeW ? freeW.value : "");
+    } else {
+      freeWordParts.push(formatFreeWords(getAreaWordList(areaKeys)));
+    }
+
+    var freeWords = [];
+    freeWordParts.forEach(function(part) {
+      freeWords = freeWords.concat(splitFreeWords(normalizeFreeWordForSearch(part)));
+    });
+    if (excludedWords) {
+      freeWords = freeWords.filter(function(word) { return excludedWords.indexOf(word) === -1; });
+    }
+    var combinedFw = normalizeFreeWordForSearch(formatFreeWords(freeWords));
+    if (combinedFw.length > 50) {
+      validationErrors.push("フリーワードは50文字以内で入力してください（現在" + combinedFw.length + "文字）。");
+    }
+
+    if (validationErrors.length > 0) {
+      return {
+        ok: false,
+        message: validationErrors.map(function(message) { return "・" + message; }).join("<br>"),
+        freeWord: combinedFw,
+        hiddens: []
+      };
+    }
+
+    var hiddens = [];
+    var addHidden = function(name, value) {
+      hiddens.push({ name: name, value: String(value) });
+    };
+
+    addHidden('action', 'searchBtn');
+    addHidden('screenId', 'GECA110010');
+    addHidden('searchClear', '0');
+    addHidden('kjKbnRadioBtn', '1');
+
+    if (uniqueCodes.length > 0) {
+      addHidden('tDFK1CmbBox', '38');
+      addHidden('siku1Hidden', uniqueCodes.join(","));
+    }
+
+    var emp = document.querySelector('#hw-search-tool-root input[name="radioEmp"]:checked');
+    var h1 = document.getElementById('h1');
+    var h2 = document.getElementById('h2');
+    var isYuukiExc = h1 && h1.checked;
+    var isMukiExc = h2 && h2.checked;
+
+    if (isYuukiExc || isMukiExc) {
+      var allowedCodes = [];
+      if (emp && emp.id === 's1') {
+        allowedCodes.push("20260101003");
+      } else if (emp && emp.id === 's2') {
+        allowedCodes.push("20260101003");
+        allowedCodes.push("20260101004");
+        if (!isYuukiExc) allowedCodes.push("20260101005");
+        if (!isMukiExc) allowedCodes.push("20260101006");
+      } else if (emp && emp.id === 's3') {
+        allowedCodes.push("20260101008");
+        if (!isYuukiExc) allowedCodes.push("20260101009");
+        if (!isMukiExc) allowedCodes.push("20260101010");
+      } else {
+        allowedCodes.push("20260101003");
+        allowedCodes.push("20260101004");
+        allowedCodes.push("20260101008");
+        if (!isYuukiExc) { allowedCodes.push("20260101005"); allowedCodes.push("20260101009"); }
+        if (!isMukiExc) { allowedCodes.push("20260101006"); allowedCodes.push("20260101010"); }
+      }
+      allowedCodes.forEach(function(code) { addHidden('jyoukenBox', code); });
+    } else if (emp && emp.value !== "") {
+      emp.value.split(',').forEach(function(part) {
+        var keyValue = part.split('=');
+        if (keyValue.length === 2) addHidden(keyValue[0], keyValue[1]);
+      });
+    }
+
+    var arr = document.querySelector('#hw-search-tool-root input[name="radioArrive"]:checked');
+    if (arr && arr.value !== "") addHidden('jyoukenBox', arr.value);
+
+    for (var code in selectedJobs) {
+      addHidden('daiEasyShokusyuBox', code);
+      selectedJobs[code].forEach(function(subCode) {
+        addHidden('easyShokusyuBox', subCode);
+      });
+    }
+
+    if (keywordFeature) {
+      if (keywordFeature.parent) addHidden('daiTokusyuBox', keywordFeature.parent);
+      addHidden('tokusyuBox', keywordFeature.child);
+    }
+
+    document.querySelectorAll('#hw-search-tool-root input[name="jyoukenBox"]:checked').forEach(function(chk) {
+      addHidden('jyoukenBox', chk.value);
+    });
+
+    if (combinedFw !== "") {
+      addHidden('freeWordInput', combinedFw);
+      addHidden('freeWordRadioBtn', '0');
+    }
+
+    return { ok: true, message: "", freeWord: combinedFw, hiddens: hiddens };
+  }
+
+  function executeMySearch() {
+    var payload = buildSearchPayload();
+    if (!payload.ok) {
+      showMyModal("検索できません", payload.message, false);
+      return;
+    }
+
+    var performOpen = function(payload, searchButton) {
+      if (!beginSearchLaunch(searchButton)) return false;
+      var form = document.createElement('form');
+      form.action = 'https://www.hellowork.mhlw.go.jp/kensaku/GECA110010.do';
+      form.method = 'POST';
+      form.target = '_blank';
+
+      payload.hiddens.forEach(function(hidden) {
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = hidden.name;
+        input.value = hidden.value;
+        form.appendChild(input);
+      });
+
+      try {
+        document.body.appendChild(form);
+        form.submit();
+      } finally {
+        if (form.parentNode) form.parentNode.removeChild(form);
+        endSearchLaunch(searchButton);
+      }
+      return true;
+    };
+
+    var areaSplit = getAreaSplit();
+    if (areaSplit) {
+      showSplitSearch(areaSplit, performOpen);
+      return;
+    }
+
+    var currentConditionsHtml = document.getElementById('current-conditions-text').innerHTML;
+    var sendFreeWord = payload.freeWord ? escapeHtml(payload.freeWord) : "なし";
+    var sendFreeWordHtml = "<div style='text-align:left; margin:0 0 15px;'><strong>ハローワークへ送信するフリーワード</strong><br><span style='word-break:break-all;'>" + sendFreeWord + "</span></div>";
+    var confirmMsg = "<div style='text-align:left; margin-bottom:15px; max-height:45vh; overflow-y:auto; border-radius:6px; box-shadow:inset 0 0 5px rgba(0,0,0,0.1);'>" + currentConditionsHtml + "</div>" + sendFreeWordHtml + "<div style='font-weight:bold; font-size:15px; color:#333;'>上記の条件で検索を開きますか？</div>";
+
+    showMyModal("検索確認", confirmMsg, true, function(result) {
+      if (result) performOpen(payload, document.getElementById('mainSearchBtn'));
+    });
+  }
+
+  // 確認画面を開いたまま、市内地区と周辺の市・町を1つずつ検索できるようにする。
+  function showSplitSearch(areaSplit, performOpen) {
+    var searches = [
+      { id: 'split-search-city', keys: areaSplit.cityKeys, payload: buildSearchPayload(areaSplit.cityKeys) },
+      { id: 'split-search-neighbor', keys: areaSplit.neighborKeys, payload: buildSearchPayload(areaSplit.neighborKeys, areaSplit.townWords) }
+    ];
+    var failed = searches.filter(function(search) { return !search.payload.ok; })[0];
+    if (failed) {
+      showMyModal("検索できません", failed.payload.message, false);
+      return;
+    }
+
+    var html = "<div style='text-align:left; margin-bottom:15px; max-height:24vh; overflow-y:auto; border-radius:6px; box-shadow:inset 0 0 5px rgba(0,0,0,0.1);'>" +
+      document.getElementById('current-conditions-text').innerHTML + "</div>" +
+      "<div style='text-align:left; margin-bottom:12px; font-weight:bold;'>検索を2つに分けます。両方のボタンを押してください。</div>";
+    searches.forEach(function(search) {
+      search.label = search.keys.map(function(key) { return areaData[key].name; }).join('、') + 'で検索';
+      html += "<div class='split-search'><button type='button' class='btn-ok' id='" + search.id + "'>" + escapeHtml(search.label) + "</button>" +
+        "<div class='split-search-word'>送信するフリーワード：" + (search.payload.freeWord ? escapeHtml(search.payload.freeWord) : "なし") + "</div></div>";
+    });
+    showMyModal("検索確認", html, true);
+    document.getElementById('msg-btn-ok').style.display = 'none';
+    document.getElementById('msg-btn-cancel').innerText = '閉じる';
+
+    var buttons = searches.map(function(search) { return document.getElementById(search.id); });
+    buttons.forEach(function(button, index) {
+      button.addEventListener('click', function() {
+        if (!performOpen(searches[index].payload, button)) return;
+        button.classList.add('opened');
+        button.innerText = '✓ ' + searches[index].label + '（開きました）';
+        // 二重送信の防止中は、もう一方も押せないことを見た目で示す。
+        var other = buttons[1 - index];
+        other.disabled = true;
+        window.setTimeout(function() { other.disabled = false; }, 1500);
+      });
+    });
+  }
+
+  function normalizeNumberInputValue(value) {
+    return String(value || "")
+      .replace(/[０-９]/g, function(character) {
+        return String.fromCharCode(character.charCodeAt(0) - 0xFEE0);
+      })
+      .replace(/[^0-9]/g, "");
+  }
+
+  function showNumberInputError(input, message) {
+    if (input) input.setAttribute('aria-invalid', 'true');
+    showMyModal("入力内容を確認してください", message, false, function() {
+      if (input && document.contains(input)) input.focus();
+    });
+  }
+
+  function executeNumberSearch() {
+    var elK1 = document.getElementById('kNo1');
+    var elK2 = document.getElementById('kNo2');
+    var elJ1 = document.getElementById('jNo1');
+    var elJ2 = document.getElementById('jNo2');
+    var elJ3 = document.getElementById('jNo3');
+
+    var numberInputs = [elK1, elK2, elJ1, elJ2, elJ3];
+    numberInputs.forEach(function(input) {
+      if (!input) return;
+      input.removeAttribute('aria-invalid');
+      input.value = normalizeNumberInputValue(input.value);
+    });
+
+    var k1 = elK1 ? elK1.value : "";
+    var k2 = elK2 ? elK2.value : "";
+    var j1 = elJ1 ? elJ1.value : "";
+    var j2 = elJ2 ? elJ2.value : "";
+    var j3 = elJ3 ? elJ3.value : "";
+    var hasJobNumber = !!(k1 || k2);
+    var hasOfficeNumber = !!(j1 || j2 || j3);
+
+    if (!hasJobNumber && !hasOfficeNumber) {
+        showNumberInputError(elK1, "求人番号または事業所番号を入力してください。");
+        return;
+    }
+    if (hasJobNumber && hasOfficeNumber) {
+        showNumberInputError(elJ1, "求人番号と事業所番号は同時に検索できません。どちらか一方だけ入力してください。");
+        return;
+    }
+    if (hasJobNumber) {
+        if (!/^[0-9]{5}$/.test(k1)) {
+            showNumberInputError(elK1, "求人番号の前半は5桁の数字で入力してください。");
+            return;
+        }
+        if (!/^[0-9]{8}$/.test(k2)) {
+            showNumberInputError(elK2, "求人番号の後半は8桁の数字で入力してください。");
+            return;
+        }
+    }
+    if (hasOfficeNumber) {
+        if (!/^[0-9]{4}$/.test(j1)) {
+            showNumberInputError(elJ1, "事業所番号の最初の欄は4桁の数字で入力してください。");
+            return;
+        }
+        if (!/^[0-9]{6}$/.test(j2)) {
+            showNumberInputError(elJ2, "事業所番号の中央の欄は6桁の数字で入力してください。");
+            return;
+        }
+        if (!/^[0-9]$/.test(j3)) {
+            showNumberInputError(elJ3, "事業所番号の最後の欄は1桁の数字で入力してください。");
+            return;
+        }
+    }
+
+    var performOpen = function() {
+        var searchButton = document.getElementById('numberSearchBtn');
+        if (!beginSearchLaunch(searchButton)) return;
+        var form = document.createElement('form');
+        form.action = 'https://www.hellowork.mhlw.go.jp/kensaku/GECA110010.do';
+        form.method = 'POST';
+        form.target = '_blank';
+        
+        var addHidden = function(n, v) {
+            var i = document.createElement('input');
+            i.type = 'hidden'; i.name = n; i.value = v;
+            form.appendChild(i);
+        }
+        
+        addHidden('action', 'searchNoBtn');
+        addHidden('screenId', 'GECA110010');
+
+        if(k1 || k2) {
+            addHidden('kJNoJo1', k1);
+            addHidden('kJNoGe1', k2);
+        } else if (j1 || j2 || j3) {
+            addHidden('jGSHNoJo', j1);
+            addHidden('jGSHNoChuu', j2);
+            addHidden('jGSHNoGe', j3);
+        }
+
+        try {
+            document.body.appendChild(form);
+            form.submit();
+        } finally {
+            if (form.parentNode) form.parentNode.removeChild(form);
+            endSearchLaunch(searchButton);
+        }
+    };
+
+    showMyModal("検索確認", "入力した番号で直接求人を検索しますか？<br>（※エリアなどの条件はすべて無視されます）", true, function(result){
+        if(result) performOpen();
+    });
+  }
+
+  // -------------------------------------------
+  // ALAYAの非同期埋め込みによるフリーズを防ぐための強制即時起動コアシステム
+  // -------------------------------------------
+  function initializeAllHWSystem() {
+      var inputs = document.querySelectorAll('#hw-search-tool-root input[type="radio"], #hw-search-tool-root input[type="checkbox"], #hw-search-tool-root input[type="text"]');
+      inputs.forEach(function(input) {
+          input.addEventListener('change', function() {
+              if (this.id === 'u5' && this.checked) {
+                  initializeManualFreeWord();
+              }
+              updateCrossExclusion();
+              updateManualKeywordDisplay();
+              updateConditionText();
+          });
+          if(input.id === 'FreeW') {
+              initializeFreeWordInput(input);
+          } else if(input.type === 'text') {
+              input.addEventListener('input', function() {
+                  updateCharCount();
+                  updateConditionText();
+              });
+          }
+      });
+
+      document.querySelectorAll('#hw-search-tool-root .map-region').forEach(function(region) {
+          region.addEventListener('keydown', function(e) {
+              if (e.key !== 'Enter' && e.key !== ' ') return;
+              e.preventDefault();
+              var key = this.id.replace('svg-', '');
+              var linkedButton = document.getElementById('btn-' + key);
+              if (linkedButton && !linkedButton.disabled) linkedButton.click();
+          });
+      });
+
+      document.querySelectorAll('#hw-search-tool-root .area-btn').forEach(function(btn) {
+          btn.addEventListener('click', function(e) { 
+              e.preventDefault(); 
+              selectArea(this.id.replace('btn-', '')); 
+          });
+      });
+
+      document.querySelectorAll('#hw-search-tool-root .job-btn').forEach(function(btn) {
+          btn.setAttribute('aria-haspopup', 'dialog');
+          btn.setAttribute('aria-controls', 'job-modal-overlay');
+          btn.addEventListener('click', function(e) {
+              e.preventDefault();
+              if(this.classList.contains('disabled')) return;
+              openJobModal(this.id.replace('btn-job-', ''));
+          });
+      });
+      
+      var btnJob0 = document.getElementById('btn-job-0');
+      if(btnJob0) {
+          btnJob0.addEventListener('click', function(e) {
+              e.preventDefault();
+              if(this.classList.contains('disabled')) return;
+              selectedJobs = {};
+              renderJobButtons();
+              updateCrossExclusion();
+              updateConditionText();
+              announceStatus('職種を「指定しない」に戻しました。');
+          });
+      }
+
+      var helpBtn = document.querySelector('#hw-search-tool-root .floating-help-btn');
+      if (helpBtn) {
+          helpBtn.addEventListener('click', function(e) {
+              e.preventDefault();
+              var modal = document.getElementById('help-modal');
+              if(modal) {
+                  openAccessibleModal(modal);
+                  modal._escapeAction = function() { closeAccessibleModal(modal); };
+              }
+          });
+      }
+      
+      document.querySelectorAll('#hw-search-tool-root .modal-close-btn').forEach(function(btn) {
+          btn.addEventListener('click', function() { 
+              var modal = document.getElementById('help-modal');
+              if(modal) closeAccessibleModal(modal);
+          });
+      });
+
+      document.addEventListener('keydown', handleModalKeyboard);
+
+      var jobCancel = document.getElementById('job-btn-cancel');
+      var jobApply = document.getElementById('job-btn-apply');
+      
+      if(jobCancel) jobCancel.addEventListener('click', closeJobModal);
+      if(jobApply) jobApply.addEventListener('click', applyJobModal);
+
+      var btnReset = document.getElementById('btn-reset-cond');
+      var btnSave = document.getElementById('btn-save-cond');
+      var mainSearchBtn = document.getElementById('mainSearchBtn');
+      var numberSearchBtn = document.getElementById('numberSearchBtn');
+      var numberResetBtn = document.getElementById('numberResetBtn');
+
+      [btnReset, btnSave, mainSearchBtn, numberSearchBtn].forEach(function(btn) {
+          if (!btn) return;
+          btn.setAttribute('aria-haspopup', 'dialog');
+          btn.setAttribute('aria-controls', 'msg-modal-overlay');
+      });
+      
+      if(btnReset) btnReset.addEventListener('click', resetAll);
+      if(btnSave) btnSave.addEventListener('click', saveConditions);
+      if(mainSearchBtn) mainSearchBtn.addEventListener('click', function(e) { e.preventDefault(); executeMySearch(); });
+      if(numberSearchBtn) numberSearchBtn.addEventListener('click', function(e) { e.preventDefault(); executeNumberSearch(); });
+
+      if(numberResetBtn) {
+          numberResetBtn.addEventListener('click', function(e) {
+              e.preventDefault();
+              var ids = ['kNo1', 'kNo2', 'jNo1', 'jNo2', 'jNo3'];
+              ids.forEach(function(id) {
+                  var el = document.getElementById(id);
+                  if(el) el.value = "";
+              });
+              announceStatus('求人番号と事業所番号の入力を消去しました。');
+          });
+      }
+
+      var carousel = document.getElementById('card-carousel');
+      var btnLeft = document.getElementById('carousel-left');
+      var btnRight = document.getElementById('carousel-right');
+      var indicators = document.querySelectorAll('#carousel-indicators .indicator');
+      
+      function updateCarouselButtons() {
+          if (!carousel || !btnLeft || !btnRight) return;
+          var isAtStart = carousel.scrollLeft <= 10;
+          btnLeft.classList.toggle('hidden', isAtStart);
+          btnLeft.disabled = isAtStart;
+          var maxScrollLeft = carousel.scrollWidth - carousel.clientWidth;
+          var isAtEnd = maxScrollLeft <= 0 || Math.abs(carousel.scrollLeft - maxScrollLeft) <= 40 || carousel.scrollLeft >= maxScrollLeft - 40;
+          btnRight.classList.toggle('hidden', isAtEnd);
+          btnRight.disabled = isAtEnd;
+      }
+      
+      if (carousel) {
+          if (btnLeft && btnRight) {
+              btnLeft.addEventListener('click', function(e) {
+                  e.preventDefault();
+                  var scrollAmount = carousel.clientWidth * 0.9;
+                  carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+              });
+              btnRight.addEventListener('click', function(e) {
+                  e.preventDefault();
+                  var scrollAmount = carousel.clientWidth * 0.9;
+                  carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+              });
+          }
+
+          carousel.addEventListener('scroll', function() {
+              updateCarouselButtons();
+              if (indicators.length > 0) {
+                  var firstCard = carousel.querySelector('.card-item');
+                  if(firstCard) {
+                      var cardWidth = firstCard.offsetWidth + 15; 
+                      var index = Math.round(carousel.scrollLeft / cardWidth);
+                      if (index < 0) index = 0;
+                      if (index >= indicators.length) index = indicators.length - 1;
+                      indicators.forEach(function(ind, i) {
+                          if (i === index) ind.classList.add('active');
+                          else ind.classList.remove('active');
+                          ind.setAttribute('aria-current', i === index ? 'true' : 'false');
+                      });
+                  }
+              }
+          });
+          
+          window.addEventListener('resize', updateCarouselButtons);
+          setTimeout(updateCarouselButtons, 150);
+
+          var mypageDetails = document.getElementById('mypage-details');
+          if (mypageDetails) {
+              mypageDetails.addEventListener('toggle', function() {
+                  if (!mypageDetails.open) return;
+                  setTimeout(function() {
+                      updateCarouselButtons();
+                      carousel.dispatchEvent(new Event('scroll'));
+                  }, 0);
+              });
+          }
+          
+          if (indicators.length > 0) {
+              indicators.forEach(function(ind) {
+                  ind.addEventListener('click', function() {
+                      var index = parseInt(this.getAttribute('data-index'));
+                      var firstCard = carousel.querySelector('.card-item');
+                      if(firstCard) {
+                      var cardWidth = firstCard.offsetWidth + 15;
+                      carousel.scrollTo({ left: index * cardWidth, behavior: 'smooth' });
+                      announceStatus('マイページ案内 ' + (index + 1) + '枚目を表示しました。');
+                  }
+                  });
+              });
+          }
+      }
+
+      ['kNo1', 'kNo2', 'jNo1', 'jNo2', 'jNo3'].forEach(function(id) {
+          var numberInput = document.getElementById(id);
+          if (!numberInput) return;
+          numberInput.addEventListener('input', function() {
+              var normalizedValue = normalizeNumberInputValue(this.value);
+              if (this.value !== normalizedValue) this.value = normalizedValue;
+              this.removeAttribute('aria-invalid');
+          });
+      });
+
+      setupAutoTab('kNo1', 'kNo2', 5);
+      setupAutoTab('jNo1', 'jNo2', 4);
+      setupAutoTab('jNo2', 'jNo3', 6);
+      
+      // ボタンを押したときのモーダル（種類）表示機能を初期化
+      initJobModals();
+      initializeAreaFurigana();
+      // 保存条件のロードを初期化
+      loadConditionsAuto();
+      initializeSearchFooter();
+  }
+
+  // ALAYAの特殊な読み込み環境を無視して確実に即時起動させるスイッチ
+  if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initializeAllHWSystem);
+  } else {
+      initializeAllHWSystem();
+  }
+})();
+</script>
